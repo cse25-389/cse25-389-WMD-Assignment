@@ -2,21 +2,26 @@ let slides = document.querySelectorAll(".slide");
 let index = 0;
 
 function showSlide() {
-    // 1. Safety check: If the page doesn't have slides, stop the function so it doesn't crash
+    // If a page doesn't have a slideshow (like about.html), stop running to prevent errors
     if (slides.length === 0) return;
 
+    // Remove the "active" class from all images (makes them fade out)
     slides.forEach(slide => slide.classList.remove("active"));
 
+    // Add the "active" class to the current image (makes it fade in)
     slides[index].classList.add("active");
 
+    // Move to the next image index
     index++;
+
+    // If we reach the end of the images, loop back to the first one (0)
     if (index >= slides.length) {
         index = 0;
     }
 }
 
-// 2. Run the function once IMMEDIATELY on page load so the first transition is smooth
+// Run immediately on page load so the first image shows instantly
 showSlide();
 
-// 3. Then, keep looping it every 3 seconds
+// Automatically trigger the change every 3000 milliseconds (3 seconds)
 setInterval(showSlide, 3000);
