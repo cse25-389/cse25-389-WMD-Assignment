@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW SUV Inventory</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">BMW</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="models.html" class="active">Models</a>
+            <a href="engines.html">Engines</a>
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+
+    <main class="showroom-container">
+        <h1>BMW Sports Activity Vehicles (SUVs)</h1>
+        <p class="subtitle">Luxury meets versatile engineering</p>
+
+        <div class="showroom-item">
+            
+            <div class="specs-side">
+                <h2>2024 BMW X5 M Competition</h2>
+                <div class="status-tag available">AVAILABLE</div>
+                
+                <table class="specs-table">
+                    <tr><td><strong>MILEAGE</strong></td><td>1,200</td></tr>
+                    <tr><td><strong>EXTERIOR</strong></td><td>Mineral White Metallic</td></tr>
+                    <tr><td><strong>INTERIOR</strong></td><td>Taruma Brown Merino Leather</td></tr>
+                    <tr><td><strong>TRANSMISSION</strong></td><td>8-Speed Automatic M Steptronic</td></tr>
+                    <tr><td><strong>ENGINE</strong></td><td>4.4L V8 TwinPower Turbo with Mild Hybrid</td></tr>
+                </table>
+            </div>
+
+            <div class="car-slider" data-current-slide="0">
+                <button class="slider-btn prev-btn">&#10094;</button>
+                
+                <div class="slider-wrapper">
+                    <img class="slider-img active" src="images/x5-1.jpg" alt="X5 Front View">
+                    <img class="slider-img" src="images/x5-2.jpg" alt="X5 Rear View">
+                    <img class="slider-img" src="images/x5-3.jpg" alt="X5 Interior">
+                </div>
+
+                <button class="slider-btn next-btn">&#10095;</button>
+            </div>
+
+        </div>
+
+        <hr class="section-divider">
+
+        <div class="showroom-item">
+            
+            <div class="specs-side">
+                <h2>2023 BMW X7 xDrive40i</h2>
+                <div class="status-tag sold">SOLD</div>
+                
+                <table class="specs-table">
+                    <tr><td><strong>MILEAGE</strong></td><td>24,800</td></tr>
+                    <tr><td><strong>EXTERIOR</strong></td><td>Black Sapphire Metallic</td></tr>
+                    <tr><td><strong>INTERIOR</strong></td><td>Black Extended Merino Leather</td></tr>
+                    <tr><td><strong>TRANSMISSION</strong></td><td>8-Speed Sport Automatic</td></tr>
+                    <tr><td><strong>ENGINE</strong></td><td>3.0L BMW TwinPower Turbo Inline-6</td></tr>
+                </table>
+            </div>
+
+            <div class="car-slider" data-current-slide="0">
+                <button class="slider-btn prev-btn">&#10094;</button>
+                
+                <div class="slider-wrapper">
+                    <img class="slider-img active" src="images/x7-1.jpg" alt="X7 Profile View">
+                    <img class="slider-img" src="images/x7-2.jpg" alt="X7 Inside Cabin">
+                </div>
+
+                <button class="slider-btn next-btn">&#10095;</button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <section class="buttons">
+        <a href="models.html">Back to Models</a>
+        <a href="engines.html">Next (Engines)</a>
+    </section>
+
+    <footer>
+        <p>© 2026 BMW Website</p>
+    </footer>
+
+    <script src="js/showroom.js"></script>
+</body>
+</html>
