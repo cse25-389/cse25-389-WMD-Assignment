@@ -2,26 +2,26 @@ let slides = document.querySelectorAll(".slide");
 let index = 0;
 
 function showSlide() {
-    // If a page doesn't have a slideshow (like about.html), stop running to prevent errors
+    // Safety check: if there are no slides on the page, stop running
     if (slides.length === 0) return;
 
-    // Remove the "active" class from all images (makes them fade out)
+    // Remove the 'active' class from all slides
     slides.forEach(slide => slide.classList.remove("active"));
 
-    // Add the "active" class to the current image (makes it fade in)
+    // Add the 'active' class to the current slide index
     slides[index].classList.add("active");
 
-    // Move to the next image index
+    // Move to next image index
     index++;
 
-    // If we reach the end of the images, loop back to the first one (0)
+    // Reset back to 0 if we reached the end of the image list
     if (index >= slides.length) {
         index = 0;
     }
 }
 
-// Run immediately on page load so the first image shows instantly
+// Run once immediately so the page doesn't look empty for 3 seconds
 showSlide();
 
-// Automatically trigger the change every 3000 milliseconds (3 seconds)
+// Automatically trigger the loop every 3000ms (3 seconds)
 setInterval(showSlide, 3000);
