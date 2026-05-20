@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW Model Showroom</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">BMW</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="models.html" class="active">Models</a>
+            <a href="engines.html">Engines</a>
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+
+    <main class="showroom-container">
+        <h1>BMW Sedan Inventory</h1>
+        <p class="subtitle">Explore our current high-performance lineup</p>
+
+        <div class="showroom-item">
+            
+            <div class="specs-side">
+                <h2>2020 BMW M8 Competition</h2>
+                <div class="status-tag sold">SOLD</div>
+                
+                <table class="specs-table">
+                    <tr><td><strong>MILEAGE</strong></td><td>42,482</td></tr>
+                    <tr><td><strong>EXTERIOR</strong></td><td>Alpine White (Wrapped Satin Black)</td></tr>
+                    <tr><td><strong>INTERIOR</strong></td><td>Sakhir Orange / Black</td></tr>
+                    <tr><td><strong>TRANSMISSION</strong></td><td>8-Speed Shiftable Automatic</td></tr>
+                    <tr><td><strong>ENGINE</strong></td><td>4.4L Twin Turbo V8 617hp</td></tr>
+                </table>
+            </div>
+
+            <div class="car-slider" data-current-slide="0">
+                <button class="slider-btn prev-btn">&#10094;</button>
+                
+                <div class="slider-wrapper">
+                    <img class="slider-img active" src="images/m8-1.webp" alt="M8 Front View">
+                    <img class="slider-img" src="images/m8-2.webp" alt="M8 Side View">
+                    <img class="slider-img" src="images/m8-3.webp" alt="M8 Interior">
+                </div>
+
+                <button class="slider-btn next-btn">&#10095;</button>
+            </div>
+
+        </div>
+
+        <hr class="section-divider">
+
+        <div class="showroom-item">
+            
+            <div class="specs-side">
+                <h2>2023 BMW M5 Competition</h2>
+                <div class="status-tag available">AVAILABLE</div>
+                
+                <table class="specs-table">
+                    <tr><td><strong>MILEAGE</strong></td><td>12,150</td></tr>
+                    <tr><td><strong>EXTERIOR</strong></td><td>Marina Bay Blue Metallic</td></tr>
+                    <tr><td><strong>INTERIOR</strong></td><td>Silverstone Full Merino Leather</td></tr>
+                    <tr><td><strong>TRANSMISSION</strong></td><td>8-Speed Automatic M Steptronic</td></tr>
+                    <tr><td><strong>ENGINE</strong></td><td>4.4L BMW M TwinPower Turbo V8</td></tr>
+                </table>
+            </div>
+
+            <div class="car-slider" data-current-slide="0">
+                <button class="slider-btn prev-btn">&#10094;</button>
+                
+                <div class="slider-wrapper">
+                    <img class="slider-img active" src="images/m5-1.webp" alt="M5 View 1">
+                    <img class="slider-img" src="images/m5-2.webp" alt="M5 View 2">
+                </div>
+
+                <button class="slider-btn next-btn">&#10095;</button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <section class="buttons">
+        <a href="models.html">Back to Models</a>
+        <a href="engines.html">Next (Engines)</a>
+    </section>
+
+    <footer>
+        <p>© 2026 BMW Website</p>
+    </footer>
+
+    <script src="js/showroom.js"></script>
+</body>
+</html>
