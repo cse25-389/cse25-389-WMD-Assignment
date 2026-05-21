@@ -103,13 +103,12 @@ footer {
     border-radius: 5px;
 }
 
-
 /* ==========================================================================
-   ✅ FIXED: AUTOMATIC SLIDESHOW STYLES FOR MAIN MODELS.HTML PAGE
+   AUTOMATIC SLIDESHOW STYLES FOR MODELS.HTML (FIXED LAYER CONFLICTS)
    ========================================================================== */
 .slideshow {
     position: relative;       
-    max-width: 700px;         /* Keeps the main page slideshow container centered and bounded */
+    max-width: 700px;         
     height: 400px;            
     margin: 40px auto;        
     overflow: hidden;         
@@ -117,7 +116,7 @@ footer {
     box-shadow: 0 5px 20px rgba(0,0,0,0.15); 
 }
 
-/* Force the main page automatic slides to overlap like cards */
+/* Force slides to overlap like cards with opacity management */
 .slide {
     position: absolute !important;       
     top: 0;
@@ -125,6 +124,7 @@ footer {
     width: 100% !important;              
     height: 100% !important;
     object-fit: cover;        
+    display: block !important; /* Overrides conflicting display:none rules */
     opacity: 0;               
     transition: opacity 0.8s ease-in-out; 
     z-index: 1;
@@ -135,6 +135,14 @@ footer {
     z-index: 2;
 }
 
+/* Changes cursor to a magnifying glass over photos */
+.zoom-pointer {
+    cursor: zoom-in;
+}
+
+.zoom-pointer:hover {
+    filter: brightness(0.95);
+}
 
 /* ==========================================================================
    ENLARGED SHOWROOM & CAR SLIDER STYLES (For Sedan, SUV, Coupe Pages)
@@ -244,14 +252,6 @@ footer {
     z-index: 2;
 }
 
-.zoom-pointer {
-    cursor: zoom-in;
-}
-
-.zoom-pointer:hover {
-    filter: brightness(0.95); 
-}
-
 .slider-btn {
     background: #111;
     color: white;
@@ -281,7 +281,7 @@ footer {
 }
 
 /* ==========================================================================
-   FULL SCREEN LIGHTBOX OVERLAY
+   FULL SCREEN LIGHTBOX OVERLAY FIXED STYLES
    ========================================================================== */
 .lightbox-overlay {
     display: none; 
