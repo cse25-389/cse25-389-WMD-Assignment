@@ -347,3 +347,149 @@ footer {
     from { transform: scale(0.92); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
 }
+
+/* ==========================================================================
+   FLOATING FIXED BOOKING SIDE-WIDGET BUTTON (APPEARS ON EVERY PAGE)
+   ========================================================================== */
+.floating-booking-widget {
+    position: fixed;
+    right: 0;
+    top: 45%;
+    transform: translateY(-50%);
+    z-index: 9999; /* Forces widget on top of all images/sliders */
+}
+
+.floating-booking-widget a {
+    display: block;
+    background-color: #0066cc;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    padding: 15px 12px;
+    border-radius: 8px 0 0 8px; /* Smooth rounded corners on inside edge only */
+    box-shadow: -4px 4px 15px rgba(0,0,0,0.4);
+    writing-mode: vertical-lr; /* Rotates the English text vertically */
+    text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.floating-booking-widget a:hover {
+    background-color: #ffffff;
+    color: #111111;
+    padding-right: 20px; /* Slight push-out animation on mouse hover */
+}
+
+/* ==========================================================================
+   BOOKING & CONTACT PORTAL CONTAINER STYLES
+   ========================================================================== */
+.booking-card {
+    background: #0b0c10;
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid #23262a;
+    text-align: left;
+}
+
+.booking-form .form-group {
+    margin-bottom: 22px;
+}
+
+.booking-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #8892b0;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.booking-form input, 
+.booking-form select {
+    width: 100%;
+    padding: 12px;
+    background-color: #1a1d20;
+    border: 1px solid #2d3135;
+    border-radius: 6px;
+    color: white;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.booking-form input:focus, 
+.booking-form select:focus {
+    outline: none;
+    border-color: #0066cc;
+}
+
+.submit-btn {
+    width: 100%;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background-color: #0052a3;
+}
+
+/* CUSTOM POPUP CONFIRMATION MODAL BOX */
+.popup-modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-modal-box {
+    background-color: #0b0c10;
+    border: 1px solid #0066cc;
+    padding: 35px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.popup-modal-box h3 {
+    margin-top: 0;
+    color: #4ade80; /* Success green text */
+    font-size: 1.5rem;
+}
+
+.popup-modal-box p {
+    color: #e2e4e9;
+    margin-bottom: 25px;
+}
+
+.popup-close-btn {
+    background-color: #2d3135;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s ease;
+}
+
+.popup-close-btn:hover {
+    background-color: #0066cc;
+}
