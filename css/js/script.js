@@ -2,7 +2,6 @@ let slides = document.querySelectorAll(".slide");
 let index = 0;
 
 function showSlide() {
-    // Safety check: if there are no slides on the page, stop running
     if (slides.length === 0) return;
 
     // Remove the 'active' class from all slides
@@ -11,13 +10,8 @@ function showSlide() {
     // Add the 'active' class to the current slide index
     slides[index].classList.add("active");
 
-    // Move to next image index
-    index++;
-
-    // Reset back to 0 if we reached the end of the image list
-    if (index >= slides.length) {
-        index = 0;
-    }
+    // Advance to the next slide, looping back to 0 if we hit the end
+    index = (index + 1) % slides.length;
 }
 
 // Run once immediately so the page doesn't look empty for 3 seconds
