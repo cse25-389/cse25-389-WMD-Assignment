@@ -170,7 +170,7 @@ footer {
     margin: 40px auto;        /* Centers it on the page */
     overflow: hidden;         /* Hides anything spilling out of the box */
     border-radius: 8px;       /* Gives it clean, modern rounded edges */
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15); /* Adds a premium subtle shadow shadow */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15); /* Adds a premium subtle shadow */
 }
 
 /* ✅ INDIVIDUAL SLIDES */
@@ -188,13 +188,4 @@ footer {
 /* ✅ THE CURRENT ACTIVE SLIDE */
 .slide.active {
     opacity: 1;               /* Brings the active image into full view */
-}
-
-.slide {
-    width: 100%;              
-    display: none;            
-}
-
-.slide.active {
-    display: block;           
 }
