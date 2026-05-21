@@ -2,14 +2,14 @@
    GLOBAL PAGES & NAVIGATION STYLES
    ========================================================================== */
 body {
-    background-color: #e2e4e9; /* Sleek, premium slightly darker matte grey */
+    background-color: #1a1d20; /* 🌑 Premium, deep slate charcoal background */
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; 
     margin: 0; 
-    color: #2d3135; 
+    color: #e2e4e9; /* Light grey text so prose reads perfectly on dark layers */
 }
 
 .content {
-    max-width: 1250px; /* Globally wider for premium breathability */
+    max-width: 1250px; 
     margin: 40px auto;
     padding: 0 20px;
     text-align: center;
@@ -19,9 +19,10 @@ header {
     display: flex;  
     justify-content: space-between; 
     align-items: center; 
-    background-color: #111; 
+    background-color: #0b0c10; /* Near-black header boundary box */
     color: white;
     padding: 15px 40px;
+    border-bottom: 1px solid #2d3135;
 }
 
 .logo {
@@ -31,7 +32,7 @@ header {
 }
 
 nav a {
-    color: #ccc;            
+    color: #aaaaaa;            
     margin-left: 20px;       
     text-decoration: none;   
     font-weight: 600;       
@@ -57,25 +58,28 @@ nav a.active {
     display: inline-block;   
     padding: 12px 24px;      
     margin: 0 10px;            
-    background-color: #111; 
+    background-color: #0b0c10; 
     color: white;            
     text-decoration: none;   
     border-radius: 25px; 
     font-weight: bold;
+    border: 1px solid #2d3135;
     transition: all 0.3s ease;
 }
 
 .buttons a:hover {
     background-color: #0066cc;  
+    border-color: #0066cc;
 }
 
 footer {
-    background-color: #111;
-    color: #888;
+    background-color: #0b0c10;
+    color: #666666;
     text-align: center;
     padding: 20px;
     margin-top: 40px;
     font-size: 0.9rem;
+    border-top: 1px solid #2d3135;
 }
 
 /* ==========================================================================
@@ -90,10 +94,15 @@ footer {
 }
 
 .model-box {
-    background: white;
+    background: #0b0c10; /* Dark block layout styling */
     padding: 15px;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    border: 1px solid #2d3135;
+}
+
+.model-box h3 {
+    color: white;
 }
 
 .model-box img {
@@ -104,7 +113,7 @@ footer {
 }
 
 /* ==========================================================================
-   AUTOMATIC SLIDESHOW STYLES FOR MODELS.HTML (FIXED LAYER CONFLICTS)
+   AUTOMATIC SLIDESHOW STYLES FOR MODELS.HTML
    ========================================================================== */
 .slideshow {
     position: relative;       
@@ -113,10 +122,9 @@ footer {
     margin: 40px auto;        
     overflow: hidden;         
     border-radius: 8px;       
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15); 
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5); 
 }
 
-/* Force slides to overlap like cards with opacity management */
 .slide {
     position: absolute !important;       
     top: 0;
@@ -124,7 +132,7 @@ footer {
     width: 100% !important;              
     height: 100% !important;
     object-fit: cover;        
-    display: block !important; /* Overrides conflicting display:none rules */
+    display: block !important; 
     opacity: 0;               
     transition: opacity 0.8s ease-in-out; 
     z-index: 1;
@@ -135,17 +143,17 @@ footer {
     z-index: 2;
 }
 
-/* Changes cursor to a magnifying glass over photos */
 .zoom-pointer {
     cursor: zoom-in;
 }
 
 .zoom-pointer:hover {
-    filter: brightness(0.95);
+    filter: brightness(0.85); /* Slightly dims layout on hover for visibility hint */
 }
 
+
 /* ==========================================================================
-   ENLARGED SHOWROOM & CAR SLIDER STYLES (For Sedan, SUV, Coupe Pages)
+   ✨ NEW LAYERED DARK MODE SHOWROOM & VEHICLE WRAPPERS
    ========================================================================== */
 .showroom-container.enlarged-view {
     max-width: 1250px; 
@@ -153,12 +161,17 @@ footer {
     padding: 0 20px;
 }
 
+.showroom-container.enlarged-view h1 {
+    color: #ffffff;
+}
+
 .subtitle {
-    color: #666;
+    color: #9aa0a6; /* Muted slate gray subtitle link styling */
     font-size: 1.1rem;
     margin-bottom: 40px;
 }
 
+/* 🚀 The Vehicle Spec Wrapper Container Frame (Noticeably darker than the page background) */
 .showroom-item {
     display: flex;
     align-items: center;
@@ -166,10 +179,11 @@ footer {
     gap: 50px; 
     margin: 50px 0;
     text-align: left;
-    background: white;
+    background: #0b0c10; /* Stealth ultra-dark/black vehicle container card */
     padding: 35px; 
     border-radius: 12px;
-    box-shadow: 0 6px 25px rgba(0,0,0,0.06);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4); /* Deeper shadow mapping depth */
+    border: 1px solid #23262a; /* Clean framing border line to separate from background */
 }
 
 .specs-side {
@@ -179,9 +193,10 @@ footer {
 .specs-side h2 {
     margin-top: 0;
     font-size: 2rem; 
-    color: #111;
+    color: #ffffff; /* Stark white heading */
 }
 
+/* Status Tags Layout adjustments for Dark Theme */
 .status-tag {
     display: inline-block;
     padding: 6px 14px;
@@ -192,13 +207,15 @@ footer {
 }
 
 .status-tag.available {
-    background-color: #e6f4ea;
-    color: #137333;
+    background-color: rgba(22, 163, 74, 0.2); /* Translucent glowing green */
+    color: #4ade80;
+    border: 1px solid rgba(22, 163, 74, 0.4);
 }
 
 .status-tag.sold {
-    background-color: #fce8e6;
-    color: #c5221f;
+    background-color: rgba(220, 38, 38, 0.2); /* Translucent glowing red */
+    color: #f87171;
+    border: 1px solid rgba(220, 38, 38, 0.4);
 }
 
 .specs-table {
@@ -208,15 +225,17 @@ footer {
 
 .specs-table td {
     padding: 12px 0; 
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #1e2227; /* Dark table row split lines */
     font-size: 1rem;
+    color: #e2e4e9;
 }
 
 .specs-table td:first-child {
-    color: #777;
+    color: #8892b0; /* Modern metallic blue-grey for specification label categories */
     width: 35%;
 }
 
+/* Right Side Slider Box */
 .car-slider {
     flex: 1.3; 
     display: flex;
@@ -232,7 +251,7 @@ footer {
     height: 420px; 
     overflow: hidden;
     border-radius: 10px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
 }
 
 .slider-img {
@@ -252,10 +271,11 @@ footer {
     z-index: 2;
 }
 
+/* Premium Dark Mode Slider Arrows */
 .slider-btn {
-    background: #111;
+    background: #1a1d20; /* Matches main page background layer blend */
     color: white;
-    border: none;
+    border: 1px solid #2d3135;
     width: 45px;
     height: 45px;
     border-radius: 50%;
@@ -270,18 +290,20 @@ footer {
 
 .slider-btn:hover {
     background: #0066cc;
+    border-color: #0066cc;
     transform: scale(1.05);
 }
 
 .section-divider {
     border: 0;
     height: 1px;
-    background: #dcdfe4;
+    background: #2d3135; /* Dark split lines */
     margin: 60px 0;
 }
 
+
 /* ==========================================================================
-   FULL SCREEN LIGHTBOX OVERLAY FIXED STYLES
+   FULL SCREEN LIGHTBOX OVERLAY
    ========================================================================== */
 .lightbox-overlay {
     display: none; 
@@ -291,7 +313,7 @@ footer {
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.92); 
+    background-color: rgba(0, 0, 0, 0.95); /* Even deeper pitch backdrop film layer */
     justify-content: center;
     align-items: center;
 }
@@ -301,7 +323,7 @@ footer {
     max-height: 85%;
     object-fit: contain;
     border-radius: 6px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    box-shadow: 0 10px 50px rgba(0,0,0,0.8);
     animation: zoomAnimation 0.25s ease-out; 
 }
 
