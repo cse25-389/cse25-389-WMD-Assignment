@@ -1,34 +1,55 @@
-// Locate all vehicle blocks on the page
-const showroomItems = document.querySelectorAll('.showroom-item');
-
-showroomItems.forEach(item => {
-    // Look for elements specifically inside THIS vehicle item block only
+// ==========================================================================
+// PART 1: CAR IMAGE SLIDER NAVIGATION LOGIC
+// ==========================================================================
+document.querySelectorAll('.showroom-item').forEach(item => {
     const images = item.querySelectorAll('.slider-img');
-    const prevBtn = item.querySelector('.prev-btn');
     const nextBtn = item.querySelector('.next-btn');
-    
+    const prevBtn = item.querySelector('.prev-btn');
     let currentIndex = 0;
 
-    // Safety check: ensure images and buttons exist before adding features
-    if (images.length === 0 || !prevBtn || !nextBtn) return;
+    if (images.length === 0 || !nextBtn || !prevBtn) return;
 
-    function changeSlide(newIndex) {
-        // Remove active visibility class from current image
+    function updateSlider(newIndex) {
         images[currentIndex].classList.remove('active');
-        
-        // Update index with safe cyclic boundaries (loops back to end or start)
         currentIndex = (newIndex + images.length) % images.length;
-        
-        // Display new active image
         images[currentIndex].classList.add('active');
     }
 
-    // Attach listeners to click movements
-    nextBtn.addEventListener('click', () => {
-        changeSlide(currentIndex + 1);
-    });
+    nextBtn.addEventListener('click', () => updateSlider(currentIndex + 1));
+    prevBtn.addEventListener('click', () => updateSlider(currentIndex - 1));
+});
 
-    prevBtn.addEventListener('click', () => {
-        changeSlide(currentIndex - 1);
+
+// ==========================================================================
+// PART 2: CLICK TO VIEW FULL SCREEN LIGHTBOX INTERACTIVE LOGIC
+// ==========================================================================
+const lightboxOverlay = document.getElementById('lightbox');
+const lightboxTargetImg = document.getElementById('lightbox-target-img');
+const lightboxCloseBtn = document.querySelector('.lightbox-close');
+const zoomableImages = document.querySelectorAll('.zoom-pointer');
+
+// Open the image full screen when clicked
+zoomableImages.forEach(img => {
+    img.addEventListener('click', () => {
+        if (!lightboxOverlay || !lightboxTargetImg) return;
+        lightboxOverlay.style.display = 'flex'; // Pop up the overlay backdrop
+        lightboxTargetImg.src = img.src;        // Sync the image source path
+        lightboxTargetImg.alt = img.alt;
     });
 });
+
+// Close full screen view when clicking the 'X' button
+if (lightboxCloseBtn) {
+    lightboxCloseBtn.addEventListener('click', () => {
+        lightboxOverlay.style.display = 'none';
+    });
+}
+
+// Close full screen view automatically if the user clicks the dark backdrop
+if (lightboxOverlay) {
+    lightboxOverlay.addEventListener('click', (event) => {
+        if (event.target === lightboxOverlay) {
+            lightboxOverlay.style.display = 'none';
+        }
+    });
+}
