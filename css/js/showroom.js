@@ -7,34 +7,37 @@ document.querySelectorAll('.showroom-item').forEach(item => {
     const prevBtn = item.querySelector('.prev-btn');
     let currentIndex = 0;
 
-    // Safety fallback: if elements are missing, don't run the script
+    // Safety check: skip this showroom item if elements are missing
     if (images.length === 0 || !nextBtn || !prevBtn) return;
 
     function updateSlider(newIndex) {
-        // Hide the current active image
+        // Remove active class from the current image
         images[currentIndex].classList.remove('active');
         
-        // Calculate the next image index (looping back around if it hits boundaries)
+        // Calculate next index securely (wraps cleanly around the ends)
         currentIndex = (newIndex + images.length) % images.length;
         
         // Reveal the newly selected image
         images[currentIndex].classList.add('active');
     }
 
-    // Attach click listeners directly to the arrow button elements
+    // Next button click listener
     nextBtn.addEventListener('click', (e) => {
-        e.stopPropagation(); // Stops the slider click from accidentally launching the fullscreen view
+        e.preventDefault();
+        e.stopPropagation(); // 🛑 Stops the click from bubbling up and opening the lightbox!
         updateSlider(currentIndex + 1);
     });
 
+    // Previous button click listener
     prevBtn.addEventListener('click', (e) => {
-        e.stopPropagation(); // Stops the slider click from accidentally launching the fullscreen view
+        e.preventDefault();
+        e.stopPropagation(); // 🛑 Stops the click from bubbling up and opening the lightbox!
         updateSlider(currentIndex - 1);
     });
 });
 
 // ==========================================================================
-// 2. FULLSCREEN LIGHTBOX LAYER MODAL LOGIC
+// 2. FULLSCREEN LIGHTBOX MODAL POPUP LOGIC
 // ==========================================================================
 const lightboxOverlay = document.getElementById('lightbox');
 const lightboxTargetImg = document.getElementById('lightbox-target-img');
@@ -45,10 +48,10 @@ zoomableImages.forEach(img => {
     img.addEventListener('click', () => {
         if (!lightboxOverlay || !lightboxTargetImg) return;
 
-        // ✅ Check if this image lives inside an arrow slider layout
+        // ✅ Grab the image container block wrapper
         const sliderWrapper = img.closest('.slider-wrapper');
         if (sliderWrapper) {
-            // Find whichever picture currently has the visible '.active' class applied to it
+            // Target whichever picture has the visible '.active' layout tracking class
             const activeImg = sliderWrapper.querySelector('.slider-img.active');
             if (activeImg) {
                 lightboxTargetImg.src = activeImg.src;
@@ -62,19 +65,19 @@ zoomableImages.forEach(img => {
             lightboxTargetImg.alt = img.alt;
         }
 
-        // Display the dark fullscreen backdrop layer
+        // Open the fullscreen dark backdrop screen overlay
         lightboxOverlay.style.display = 'flex'; 
     });
 });
 
-// Exit button action execution
+// Close interactive full screen box when the 'X' button is clicked
 if (lightboxCloseBtn) {
     lightboxCloseBtn.addEventListener('click', () => {
         lightboxOverlay.style.display = 'none';
     });
 }
 
-// Close fullscreen automatically if someone clicks the dark empty space around the image
+// Close full screen overlay automatically if you click anywhere on the dark backdrop space
 if (lightboxOverlay) {
     lightboxOverlay.addEventListener('click', (event) => {
         if (event.target === lightboxOverlay) {
