@@ -1,5 +1,5 @@
 // ==========================================================================
-// PART 1: AUTOMATIC SLIDESHOW TIMER LOOP LOGIC
+// 1. MAIN MODELS PAGE AUTOMATIC SLIDESHOW LOOP
 // ==========================================================================
 let slides = document.querySelectorAll(".slide");
 let slideIndex = 0;
@@ -7,16 +7,23 @@ let slideIndex = 0;
 function showSlide() {
     if (slides.length === 0) return;
 
+    // Reset all slides to transparent
     slides.forEach(slide => slide.classList.remove("active"));
+    
+    // Fade in the current slide frame row
     slides[slideIndex].classList.add("active");
+    
+    // Cycle forward safely inside indices array limits
     slideIndex = (slideIndex + 1) % slides.length;
 }
 
-showSlide();
-setInterval(showSlide, 3000);
+if (slides.length > 0) {
+    showSlide();
+    setInterval(showSlide, 3000);
+}
 
 // ==========================================================================
-// PART 2: CLICK TO VIEW FULL SCREEN LIGHTBOX INTERACTIVE COMPONENT
+// 2. MAIN MODELS PAGE FULLSCREEN VIEW OVERLAY LOGIC
 // ==========================================================================
 const lightboxOverlay = document.getElementById('lightbox');
 const lightboxTargetImg = document.getElementById('lightbox-target-img');
@@ -27,7 +34,7 @@ zoomableImages.forEach(img => {
     img.addEventListener('click', () => {
         if (!lightboxOverlay || !lightboxTargetImg) return;
 
-        // ✅ FIX: Grab the current active slideshow image instead of a hidden behind-the-scenes slide row
+        // ✅ Check if it belongs to the automatic slideshow
         const slideshowContainer = img.closest('.slideshow');
         if (slideshowContainer) {
             const currentActiveSlide = slideshowContainer.querySelector('.slide.active');
