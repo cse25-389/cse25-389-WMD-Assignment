@@ -1,50 +1,56 @@
 // ==========================================================================
-// PART 1: AUTOMATIC SLIDESHOW LOGIC
+// PART 1: AUTOMATIC SLIDESHOW TIMER LOOP LOGIC
 // ==========================================================================
 let slides = document.querySelectorAll(".slide");
-let index = 0;
+let slideIndex = 0;
 
 function showSlide() {
     if (slides.length === 0) return;
 
+    // Strip active tracking flag states off items
     slides.forEach(slide => slide.classList.remove("active"));
-    slides[index].classList.add("active");
-    index = (index + 1) % slides.length;
+
+    // Set layout assignment state tracking index boundaries safely
+    slides[slideIndex].classList.add("active");
+
+    slideIndex = (slideIndex + 1) % slides.length;
 }
 
+// Fire calculation loop immediately on page compilation startup
 showSlide();
 setInterval(showSlide, 3000);
 
 
 // ==========================================================================
-// PART 2: CLICK-TO-ZOOM FULL SCREEN LOGIC
+// PART 2: CLICK TO VIEW FULL SCREEN LIGHTBOX INTERACTIVE COMPONENT
 // ==========================================================================
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightbox-target-img');
-const closeBtn = document.querySelector('.lightbox-close');
-const clickableImages = document.querySelectorAll('.zoom-pointer');
+const lightboxOverlay = document.getElementById('lightbox');
+const lightboxTargetImg = document.getElementById('lightbox-target-img');
+const lightboxCloseBtn = document.querySelector('.lightbox-close');
+const zoomableImages = document.querySelectorAll('.zoom-pointer');
 
-// Open image full screen when clicked
-clickableImages.forEach(img => {
+// Register active event selection interaction listeners
+zoomableImages.forEach(img => {
     img.addEventListener('click', () => {
-        lightbox.style.display = 'flex'; // Make the overlay pop up
-        lightboxImg.src = img.src;      // Set the full-screen source to match the image
-        lightboxImg.alt = img.alt;
+        if (!lightboxOverlay || !lightboxTargetImg) return;
+        lightboxOverlay.style.display = 'flex'; // Unveil modal wrapper container frame
+        lightboxTargetImg.src = img.src;        // Sync image pathway targets
+        lightboxTargetImg.alt = img.alt;
     });
 });
 
-// Close full screen overlay when clicking the 'X' button
-if (closeBtn) {
-    closeBtn.addEventListener('click', () => {
-        lightbox.style.display = 'none';
+// Close interactive interface when click hits exit button element
+if (lightboxCloseBtn) {
+    lightboxCloseBtn.addEventListener('click', () => {
+        lightboxOverlay.style.display = 'none';
     });
 }
 
-// Close full screen overlay automatically if the user clicks anywhere on the dark backdrop
-if (lightbox) {
-    lightbox.addEventListener('click', (event) => {
-        if (event.target === lightbox) {
-            lightbox.style.display = 'none';
+// Background layer clicking dismissal check logic handler execution
+if (lightboxOverlay) {
+    lightboxOverlay.addEventListener('click', (event) => {
+        if (event.target === lightboxOverlay) {
+            lightboxOverlay.style.display = 'none';
         }
     });
 }
