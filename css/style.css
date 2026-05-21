@@ -2,7 +2,9 @@
    1. GLOBAL PAGES & NAVIGATION STYLES
    ========================================================================== */
 body {
-    background-color: #1a1d20; /* 🌑 Premium, deep slate charcoal background */
+    /* ✅ APPLIES THE TINTED BACKDROP IMAGE TO EVERY SINGLE PAGE GLOBALLY */
+    background: linear-gradient(rgba(26, 29, 32, 0.88), rgba(26, 29, 32, 0.88)), 
+                url('../images/bmwm4back.jpg') center/cover no-repeat fixed;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; 
     margin: 0; 
     color: #e2e4e9; /* Light grey text so prose reads perfectly on dark layers */
@@ -328,12 +330,6 @@ nav a.active {
 /* ==========================================================================
    7. BOOKING SYSTEM & INQUIRY FORM LAYOUT
    ========================================================================== */
-/* ✅ TARGETS ONLY THE BOOKING PAGE BODY TO INJECT THE SCREEN BACKDROP BACKGROUND */
-body.contact-bg-page {
-    background: linear-gradient(rgba(26, 29, 32, 0.85), rgba(26, 29, 32, 0.85)), 
-                url('../images/bmwm4back.jpg') center/cover no-repeat fixed;
-}
-
 .booking-card {
     max-width: 580px;          
     margin: 40px auto;
@@ -418,17 +414,17 @@ body.contact-bg-page {
 }
 
 /* ==========================================================================
-   8. LIGHTBOX MODAL OVERLAY (Hides the phantom image under slideshow)
+   8. LIGHTBOX MODAL OVERLAY (Full-Screen Image Display Screen)
    ========================================================================== */
 .lightbox-overlay {
-    display: none;             /* CRITICAL: Permanently hides that phantom image by default */
+    display: none;             /* CRITICAL: Hidden until image is clicked */
     position: fixed;
     top: 0; 
     left: 0;
     width: 100vw; 
     height: 100vh;
-    background-color: rgba(0, 0, 0, 0.92); /* Rich backdrop tint blackout screen */
-    z-index: 99999;            /* Ensures it floats completely above header bars */
+    background-color: rgba(0, 0, 0, 0.92); /* Dim backdrop tinted overlay blackout */
+    z-index: 99999;            /* Ensures it floats absolutely above all content */
     justify-content: center;
     align-items: center;
 }
@@ -446,19 +442,73 @@ body.contact-bg-page {
     position: absolute;
     top: 30px;
     right: 40px;
-    color: #aaaaaa;
+    color: #ffffff;
     font-size: 50px;
-    font-weight: 300;
+    font-weight: bold;
     cursor: pointer;
     transition: color 0.2s;
 }
 
 .lightbox-close:hover {
-    color: white;
+    color: #0066cc;
 }
 
 /* ==========================================================================
-   9. GLOBAL PAGE NAVIGATION ACTION BUTTONS & FOOTERS
+   9. SUCCESS POPUP MODAL (Booking Confirmation Modal Card)
+   ========================================================================== */
+.popup-modal-overlay {
+    display: none;             /* Hides the success pop-up overlay on page initialization */
+    position: fixed;           
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85); 
+    z-index: 100000;           
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-modal-box {
+    background-color: #0b0c10;
+    border: 1px solid #2d3135;
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.popup-modal-box h3 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    color: #ffffff;
+}
+
+.popup-modal-box p {
+    color: #a1a1a6;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.popup-close-btn {
+    padding: 12px 30px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.popup-close-btn:hover {
+    background-color: #0052a3;
+}
+
+/* ==========================================================================
+   10. GLOBAL PAGE NAVIGATION ACTION BUTTONS & FOOTERS
    ========================================================================== */
 .buttons {
     text-align: center;   
@@ -469,7 +519,7 @@ body.contact-bg-page {
     display: inline-block;   
     padding: 12px 28px;      
     margin: 0 10px;            
-    background-color: #0b0c10; 
+    background-color: #0b0c10;   /* Keeps navigators distinct against background image */
     color: white;            
     text-decoration: none;   
     border-radius: 25px; 
@@ -493,68 +543,11 @@ footer {
 }
 
 /* ==========================================================================
-   10. RESPONSIVE DESIGN VIEWPORT ADJUSTMENTS
+   11. RESPONSIVE DESIGN VIEWPORT ADJUSTMENTS
    ========================================================================== */
 @media (max-width: 950px) {
     .showroom-item { flex-direction: column; }
     .slider-wrapper { min-height: 350px; }
     .models-grid { flex-direction: column; padding: 0 20px; }
     .slideshow { height: 300px; }
-}
-
-
-/* ==========================================================================
-   📩 SUCCESS POPUP MODAL (Booking Page)
-   ========================================================================== */
-.popup-modal-overlay {
-    display: none;             /* 🛑 CRITICAL: Hides the popup on page load */
-    position: fixed;           /* Floats on top of the entire screen */
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.85); /* Smooth dark tinted background */
-    z-index: 100000;           /* Sits above everything else */
-    justify-content: center;
-    align-items: center;
-}
-
-/* The card container box inside the popup screen */
-.popup-modal-box {
-    background-color: #0b0c10;
-    border: 1px solid #2d3135;
-    padding: 40px;
-    border-radius: 16px;
-    max-width: 450px;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-}
-
-.popup-modal-box h3 {
-    margin-top: 0;
-    font-size: 1.8rem;
-    color: #ffffff;
-}
-
-.popup-modal-box p {
-    color: #a1a1a6;
-    line-height: 1.6;
-    margin-bottom: 25px;
-}
-
-/* The close button inside the message box */
-.popup-close-btn {
-    padding: 12px 30px;
-    background-color: #0066cc;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.popup-close-btn:hover {
-    background-color: #0052a3;
 }
