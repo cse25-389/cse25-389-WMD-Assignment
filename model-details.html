@@ -23,7 +23,6 @@
         <p class="subtitle">Sleek aerodynamics combined with executive comfort</p>
 
         <div class="showroom-item">
-            
             <div class="specs-side">
                 <h2>2024 BMW M5 Competition</h2>
                 <div class="status-tag available">AVAILABLE</div>
@@ -38,32 +37,25 @@
             </div>
 
             <div class="car-slider">
-                <button class="slider-btn prev-btn">&#10094;</button>
+                <button class="slider-btn prev-btn" onclick="changeSlide(this, -1)">&#10094;</button>
                 
                 <div class="slider-wrapper">
-                    <img class="slider-img zoom-pointer active" src="images/bmwm5side.jpg" alt="M5 Front View">
-                    <img class="slider-img zoom-pointer" src="images/bmwm5back.jpg" alt="M5 Rear View">
-                    <img class="slider-img zoom-pointer" src="images/bmwm5interior.jpg" alt="M5 Interior View">
+                    <img class="slider-img zoom-pointer active" src="images/sedan1.jpg" alt="M5 Front View">
+                    </div>
 
-                    <img class="slider-img zoom-pointer" src="images/bmwm5sideview.jpg" alt="M5 Rear View">
-                    
-                </div>
-
-                <button class="slider-btn next-btn">&#10095;</button>
+                <button class="slider-btn next-btn" onclick="changeSlide(this, 1)">&#10095;</button>
             </div>
-
         </div>
 
         <hr class="section-divider">
 
         <div class="showroom-item">
-            
             <div class="specs-side">
-                <h2>2023 BMW 760i xDrive</h2>
+                <h2>2024 BMW 740i Executive</h2>
                 <div class="status-tag available">AVAILABLE</div>
                 
                 <table class="specs-table">
-                    <tr><td><strong>MILEAGE</strong></td><td>12,400</td></tr>
+                    <tr><td><strong>MILEAGE</strong></td><td>3,100</td></tr>
                     <tr><td><strong>EXTERIOR</strong></td><td>Oxide Grey Metallic</td></tr>
                     <tr><td><strong>INTERIOR</strong></td><td>Amarone Full Merino Leather</td></tr>
                     <tr><td><strong>TRANSMISSION</strong></td><td>8-Speed Sport Automatic</td></tr>
@@ -72,7 +64,7 @@
             </div>
 
             <div class="car-slider">
-                <button class="slider-btn prev-btn">&#10094;</button>
+                <button class="slider-btn prev-btn" onclick="changeSlide(this, -1)">&#10094;</button>
                 
                 <div class="slider-wrapper">
                     <img class="slider-img zoom-pointer active" src="images/7series1.jpg" alt="7 Series Front View">
@@ -80,11 +72,9 @@
                     <img class="slider-img zoom-pointer" src="images/7series3.jpg" alt="7 Series Rear Executive Lounge">
                 </div>
 
-                <button class="slider-btn next-btn">&#10095;</button>
+                <button class="slider-btn next-btn" onclick="changeSlide(this, 1)">&#10095;</button>
             </div>
-
         </div>
-
     </main>
 
     <section class="buttons">
