@@ -49,42 +49,364 @@ nav a.active {
     border-bottom: 3px solid #0066cc; 
 }
 
-.buttons {
-    text-align: center;   
-    margin: 40px 20px;         
-}
-
-.buttons a {
-    display: inline-block;   
-    padding: 12px 24px;      
-    margin: 0 10px;            
-    background-color: #0b0c10; 
-    color: white;            
-    text-decoration: none;   
-    border-radius: 25px; 
-    font-weight: bold;
-    border: 1px solid #2d3135;
-    transition: all 0.3s ease;
-}
-
-.buttons a:hover {
-    background-color: #0066cc;  
-    border-color: #0066cc;
-}
-
-footer {
-    background-color: #0b0c10;
-    color: #666666;
+/* ==========================================================================
+   2. HERO SECTION (HOME PAGE)
+   ========================================================================== */
+.hero {
+    height: 450px;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('../images/banner.jpg') center/cover no-repeat;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
-    padding: 20px;
-    margin-top: 40px;
-    font-size: 0.9rem;
-    border-top: 1px solid #2d3135;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin: 0 0 10px 0;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 1.5rem;
+    margin: 0;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
 }
 
 /* ==========================================================================
-   2. HOME PAGE HERO SECTION
+   3. CATEGORIES GRID WRAPPERS (HOME PAGE)
    ========================================================================== */
-.hero {
-    background: linear-gradient(rgba(11, 12, 16, 0.8), rgba(26, 29, 32, 0.95)), url('../images/sedan1.jpg') no-repeat center center/cover;
-    padding: 80px 20px
+.car-container, .engine-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.car, .engine {
+    background-color: #0b0c10;
+    border: 1px solid #2d3135;
+    border-radius: 12px;
+    padding: 25px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.car:hover, .engine:hover {
+    transform: translateY(-5px);
+    border-color: #0066cc;
+}
+
+/* Strict constraint to force awfully big home images into place */
+.car img, .engine img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.car h3, .engine h2 {
+    margin: 10px 0;
+    font-size: 1.4rem;
+    color: white;
+}
+
+.engine p {
+    color: #a1a1a6;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   4. MODELS GRID (RESTORED LEFT-TO-RIGHT GRID)
+   ========================================================================== */
+.models-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px auto;
+    max-width: 1100px;
+}
+
+.model-box {
+    background-color: #0b0c10;
+    border: 1px solid #2d3135;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    flex: 1;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.model-box:hover {
+    transform: translateY(-5px);
+    border-color: #0066cc;
+}
+
+/* Fixed image sizing on main models grid cards */
+.model-box img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.model-box h3 {
+    margin: 5px 0;
+    font-size: 1.3rem;
+    color: white;
+}
+
+/* ==========================================================================
+   5. FIXED MAIN AUTOMATIC SLIDESHOW (MODELS PAGE)
+   ========================================================================== */
+.slideshow {
+    position: relative;       /* CRITICAL: Allows absolute child images to layer */
+    max-width: 750px;         
+    height: 420px;            /* Locked height boundary frame */
+    margin: 50px auto;        
+    overflow: hidden;         /* Completely clips spilled pixel structures */
+    border-radius: 12px;       
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    border: 1px solid #2d3135;
+}
+
+/* All slides stacked on top of each other */
+.slide {
+    position: absolute;       
+    top: 0;
+    left: 0;
+    width: 100%;              
+    height: 100%;
+    object-fit: cover;        /* Prevents massive high-res pictures from squeezing */
+    opacity: 0;               /* Non-active items remain completely invisible */
+    transition: opacity 0.8s ease-in-out; /* Premium fade transition layout */
+}
+
+/* Revealed active target view layout style assignment flag */
+.slide.active {
+    opacity: 1;               /* Reveals ONLY the current active image */
+}
+
+/* ==========================================================================
+   6. DYNAMIC SHOWROOM LAYOUTS (DETAILS SUB-PAGES)
+   ========================================================================== */
+.showroom-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    text-align: left;
+}
+
+.showroom-container h1 {
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 5px;
+    font-weight: 800;
+}
+
+.subtitle {
+    color: #a1a1a6;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+/* Top to bottom listing container wrapper card */
+.showroom-item {
+    display: flex;
+    background-color: #0b0c10;
+    border: 1px solid #2d3135;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 50px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+/* Specs (Left Side) */
+.specs-side {
+    flex: 1;
+    padding: 45px;
+    background-color: #0f1013;
+}
+
+.specs-side h2 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    color: white;
+    font-weight: 700;
+}
+
+.status-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+}
+.status-tag.available { background-color: #107c41; color: white; }
+.status-tag.sold { background-color: #a80000; color: white; }
+
+.specs-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.specs-table td {
+    padding: 14px 0;
+    border-bottom: 1px solid #2d3135;
+    font-size: 0.95rem;
+}
+
+.specs-table tr:last-child td {
+    border-bottom: none;
+}
+
+.specs-table td:first-child {
+    color: #8e8e93;
+    font-weight: 600;
+    width: 35%;
+}
+
+/* Arrow Controlled Photo Gallery (Right Side) */
+.car-slider {
+    flex: 1.4;
+    position: relative;
+    background-color: #000;
+}
+
+.slider-wrapper {
+    width: 100%;
+    height: 100%;
+    min-height: 480px;        /* Strict vertical lock constraints */
+    position: relative;
+}
+
+.slider-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;         /* Constrains all big images to size inside the wrapper window */
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+}
+
+.slider-img.active {
+    opacity: 1;
+}
+
+/* Slider Arrow Controls */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(11, 12, 16, 0.7);
+    color: white;
+    border: 1px solid #2d3135;
+    font-size: 22px;
+    padding: 16px 14px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.slider-btn:hover {
+    background: #0066cc;
+    border-color: #0066cc;
+}
+
+.prev-btn { left: 15px; }
+.next-btn { right: 15px; }
+
+/* ==========================================================================
+   7. BOOKING SYSTEM & INQUIRY FORM LAYOUT
+   ========================================================================== */
+.booking-card {
+    max-width: 580px;          /* Restricts booking card layout sizing safely */
+    margin: 40px auto;
+    background-color: #0b0c10;
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid #2d3135;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    text-align: left;
+}
+
+.booking-form .form-group {
+    margin-bottom: 25px;
+}
+
+.booking-form label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: 600;
+    color: #a1a1a6;
+    font-size: 0.9rem;
+}
+
+.booking-form input, 
+.booking-form select {
+    width: 100%;
+    padding: 14px;
+    background-color: #1a1d20;
+    border: 1px solid #2d3135;
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.booking-form input:focus, 
+.booking-form select:focus {
+    outline: none;
+    border-color: #0066cc;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #0052a3;
+}
+
+/* FLOATING RESERVATION CORNER BUTTON WIDGET */
+.floating-booking-widget {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;              /* Floats layout element on absolute top stack layer */
+}
+
+.floating-booking-widget a {
+    display: block;
+    background-color: #0066cc;
+    color: white;
+    text-decoration: none;
+    padding: 14px 24px;
+    border
