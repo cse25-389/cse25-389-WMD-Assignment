@@ -18,32 +18,32 @@
         </nav>
     </header>
 
-    <main class="showroom-container">
+    <main class="showroom-container enlarged-view">
         <h1>BMW High-Performance Coupes</h1>
-        <p class="subtitle">Aerodynamic precision built for track and road</p>
+        <p class="subtitle">Aggressive sporting lines engineered for high speed tracking</p>
 
         <div class="showroom-item">
             
             <div class="specs-side">
-                <h2>2024 BMW M4 Competition Coupe</h2>
+                <h2>2024 BMW M4 Competition</h2>
                 <div class="status-tag available">AVAILABLE</div>
                 
                 <table class="specs-table">
-                    <tr><td><strong>MILEAGE</strong></td><td>850</td></tr>
+                    <tr><td><strong>MILEAGE</strong></td><td>450</td></tr>
                     <tr><td><strong>EXTERIOR</strong></td><td>Isle of Man Green Metallic</td></tr>
-                    <tr><td><strong>INTERIOR</strong></td><td>Kyalami Orange/Black Leather</td></tr>
+                    <tr><td><strong>INTERIOR</strong></td><td>Kyalami Orange Carbon Buckets</td></tr>
                     <tr><td><strong>TRANSMISSION</strong></td><td>8-Speed M Steptronic Automatic</td></tr>
-                    <tr><td><strong>ENGINE</strong></td><td>3.0L BMW M TwinPower Turbo Inline-6 503hp</td></tr>
+                    <tr><td><strong>ENGINE</strong></td><td>3.0L BMW TwinPower Turbo Inline-6</td></tr>
                 </table>
             </div>
 
-            <div class="car-slider" data-current-slide="0">
+            <div class="car-slider">
                 <button class="slider-btn prev-btn">&#10094;</button>
                 
                 <div class="slider-wrapper">
-                    <img class="slider-img active" src="images/m4-1.jpg" alt="M4 Front Profile">
-                    <img class="slider-img" src="images/m4-2.jpg" alt="M4 Side Angle">
-                    <img class="slider-img" src="images/m4-3.jpg" alt="M4 Cockpit View">
+                    <img class="slider-img zoom-pointer active" src="images/coupe1.jpg" alt="M4 Front Profile">
+                    <img class="slider-img zoom-pointer" src="images/bmwm4back.jpg" alt="M4 Back Profile">
+                    <img class="slider-img zoom-pointer" src="images/bmwm4interior3.jpg" alt="M4 Interior Cockpit">
                 </div>
 
                 <button class="slider-btn next-btn">&#10095;</button>
@@ -56,24 +56,25 @@
         <div class="showroom-item">
             
             <div class="specs-side">
-                <h2>2022 BMW M850i xDrive Coupe</h2>
-                <div class="status-tag available">AVAILABLE</div>
+                <h2>2023 BMW M8 Competition</h2>
+                <div class="status-tag sold">SOLD</div>
                 
                 <table class="specs-table">
-                    <tr><td><strong>MILEAGE</strong></td><td>18,400</td></tr>
-                    <tr><td><strong>EXTERIOR</strong></td><td>Tanzanite Blue II Metallic</td></tr>
-                    <tr><td><strong>INTERIOR</strong></td><td>Night Blue/Black Merino Leather</td></tr>
-                    <tr><td><strong>TRANSMISSION</strong></td><td>8-Speed Sport Automatic</td></tr>
-                    <tr><td><strong>ENGINE</strong></td><td>4.4L TwinPower Turbo V8 523hp</td></tr>
+                    <tr><td><strong>MILEAGE</strong></td><td>18,200</td></tr>
+                    <tr><td><strong>EXTERIOR</strong></td><td>Frozen Deep Green Metallic</td></tr>
+                    <tr><td><strong>INTERIOR</strong></td><td>Taruma Brown Full Merino Leather</td></tr>
+                    <tr><td><strong>TRANSMISSION</strong></td><td>8-Speed M Steptronic</td></tr>
+                    <tr><td><strong>ENGINE</strong></td><td>4.4L V8 TwinPower Turbo</td></tr>
                 </table>
             </div>
 
-            <div class="car-slider" data-current-slide="0">
+            <div class="car-slider">
                 <button class="slider-btn prev-btn">&#10094;</button>
                 
                 <div class="slider-wrapper">
-                    <img class="slider-img active" src="images/m850-1.jpg" alt="8 Series Exterior">
-                    <img class="slider-img" src="images/m850-2.jpg" alt="8 Series Rear Quarter">
+                    <img class="slider-img zoom-pointer active" src="images/m8-1.jpg" alt="M8 Coupe Front">
+                    <img class="slider-img zoom-pointer" src="images/m8-2.jpg" alt="M8 Coupe Rear View">
+                    <img class="slider-img zoom-pointer" src="images/m8-3.jpg" alt="M8 Coupe Interior">
                 </div>
 
                 <button class="slider-btn next-btn">&#10095;</button>
@@ -88,10 +89,15 @@
         <a href="engines.html">Next (Engines)</a>
     </section>
 
+    <div id="lightbox" class="lightbox-overlay">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-target-img" src="" alt="Enlarged view">
+    </div>
+
     <footer>
         <p>© 2026 BMW Website</p>
     </footer>
 
-    <script src="js/showroom.js"></script>
+    <script src="css/js/showroom.js"></script>
 </body>
 </html>
