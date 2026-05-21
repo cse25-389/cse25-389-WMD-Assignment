@@ -1,40 +1,42 @@
 // ==========================================================================
-// 1. SHOWROOM ARROW SLIDER INTERACTION LOGIC
+// 1. DIRECT CAR ARROW SLIDER ACTION LOGIC
 // ==========================================================================
-document.querySelectorAll('.showroom-item').forEach(item => {
-    const images = item.querySelectorAll('.slider-img');
-    const nextBtn = item.querySelector('.next-btn');
-    const prevBtn = item.querySelector('.prev-btn');
-    let currentIndex = 0;
-
-    // Safety check: skip this showroom item if elements are missing
-    if (images.length === 0 || !nextBtn || !prevBtn) return;
-
-    function updateSlider(newIndex) {
-        // Remove active class from the current image
-        images[currentIndex].classList.remove('active');
-        
-        // Calculate next index securely (wraps cleanly around the ends)
-        currentIndex = (newIndex + images.length) % images.length;
-        
-        // Reveal the newly selected image
-        images[currentIndex].classList.add('active');
+function changeSlide(buttonElement, direction) {
+    // 🛑 Prevent the click from bubbling up and triggering the full-screen lightbox
+    if (window.event) {
+        window.event.preventDefault();
+        window.event.stopPropagation();
     }
 
-    // Next button click listener
-    nextBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation(); // 🛑 Stops the click from bubbling up and opening the lightbox!
-        updateSlider(currentIndex + 1);
-    });
+    // Find the closest slider wrapper box container holding this button
+    const sliderContainer = buttonElement.closest('.car-slider');
+    if (!sliderContainer) return;
 
-    // Previous button click listener
-    prevBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation(); // 🛑 Stops the click from bubbling up and opening the lightbox!
-        updateSlider(currentIndex - 1);
-    });
-});
+    // Grab all images inside this specific slider
+    const images = sliderContainer.querySelectorAll('.slider-img');
+    if (images.length === 0) return;
+
+    // Find which image index is currently active
+    let currentIndex = -1;
+    for (let i = 0; i < images.length; i++) {
+        if (images[i].classList.contains('active')) {
+            currentIndex = i;
+            break;
+        }
+    }
+
+    // If no active image was found, default back to the first one
+    if (currentIndex === -1) currentIndex = 0;
+
+    // Hide the current active image
+    images[currentIndex].classList.remove('active');
+
+    // Calculate the next slide index securely (handles wrapping around ends seamlessly)
+    let nextIndex = (currentIndex + direction + images.length) % images.length;
+
+    // Show the new image
+    images[nextIndex].classList.add('active');
+}
 
 // ==========================================================================
 // 2. FULLSCREEN LIGHTBOX MODAL POPUP LOGIC
@@ -48,7 +50,7 @@ zoomableImages.forEach(img => {
     img.addEventListener('click', () => {
         if (!lightboxOverlay || !lightboxTargetImg) return;
 
-        // ✅ Grab the image container block wrapper
+        // Check if this image lives inside an arrow slider layout container wrapper
         const sliderWrapper = img.closest('.slider-wrapper');
         if (sliderWrapper) {
             // Target whichever picture has the visible '.active' layout tracking class
