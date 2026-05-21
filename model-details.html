@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BMW Model Showroom</title>
+    <title>BMW Sedan Inventory</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -18,32 +18,32 @@
         </nav>
     </header>
 
-    <main class="showroom-container">
-        <h1>BMW Sedan Inventory</h1>
-        <p class="subtitle">Explore our current high-performance lineup</p>
+    <main class="showroom-container enlarged-view">
+        <h1>BMW Luxury & Performance Sedans</h1>
+        <p class="subtitle">Sleek aerodynamics combined with executive comfort</p>
 
         <div class="showroom-item">
             
             <div class="specs-side">
-                <h2>2020 BMW M8 Competition</h2>
-                <div class="status-tag sold">SOLD</div>
+                <h2>2024 BMW M5 Competition</h2>
+                <div class="status-tag available">AVAILABLE</div>
                 
                 <table class="specs-table">
-                    <tr><td><strong>MILEAGE</strong></td><td>42,482</td></tr>
-                    <tr><td><strong>EXTERIOR</strong></td><td>Alpine White (Wrapped Satin Black)</td></tr>
-                    <tr><td><strong>INTERIOR</strong></td><td>Sakhir Orange / Black</td></tr>
-                    <tr><td><strong>TRANSMISSION</strong></td><td>8-Speed Shiftable Automatic</td></tr>
-                    <tr><td><strong>ENGINE</strong></td><td>4.4L Twin Turbo V8 617hp</td></tr>
+                    <tr><td><strong>MILEAGE</strong></td><td>850</td></tr>
+                    <tr><td><strong>EXTERIOR</strong></td><td>Marina Bay Blue Metallic</td></tr>
+                    <tr><td><strong>INTERIOR</strong></td><td>Silverstone Merino Leather</td></tr>
+                    <tr><td><strong>TRANSMISSION</strong></td><td>8-Speed M Steptronic Automatic</td></tr>
+                    <tr><td><strong>ENGINE</strong></td><td>4.4L V8 TwinPower Turbo</td></tr>
                 </table>
             </div>
 
-            <div class="car-slider" data-current-slide="0">
+            <div class="car-slider">
                 <button class="slider-btn prev-btn">&#10094;</button>
                 
                 <div class="slider-wrapper">
-                    <img class="slider-img active" src="images/coupe1.jpg" alt="M8 Front View">
-                    <img class="slider-img" src="images/bmwm8interior.jpg" alt="M8 Side View">
-                    <img class="slider-img" src="images/m8-3.webp" alt="M8 Interior">
+                    <img class="slider-img zoom-pointer active" src="images/sedan1.jpg" alt="M5 Front View">
+                    <img class="slider-img zoom-pointer" src="images/sedan2.jpg" alt="M5 Rear View">
+                    <img class="slider-img zoom-pointer" src="images/sedan3.jpg" alt="M5 Interior View">
                 </div>
 
                 <button class="slider-btn next-btn">&#10095;</button>
@@ -56,24 +56,25 @@
         <div class="showroom-item">
             
             <div class="specs-side">
-                <h2>2023 BMW M5 Competition</h2>
+                <h2>2023 BMW 760i xDrive</h2>
                 <div class="status-tag available">AVAILABLE</div>
                 
                 <table class="specs-table">
-                    <tr><td><strong>MILEAGE</strong></td><td>12,150</td></tr>
-                    <tr><td><strong>EXTERIOR</strong></td><td>Marina Bay Blue Metallic</td></tr>
-                    <tr><td><strong>INTERIOR</strong></td><td>Silverstone Full Merino Leather</td></tr>
-                    <tr><td><strong>TRANSMISSION</strong></td><td>8-Speed Automatic M Steptronic</td></tr>
-                    <tr><td><strong>ENGINE</strong></td><td>4.4L BMW M TwinPower Turbo V8</td></tr>
+                    <tr><td><strong>MILEAGE</strong></td><td>12,400</td></tr>
+                    <tr><td><strong>EXTERIOR</strong></td><td>Oxide Grey Metallic</td></tr>
+                    <tr><td><strong>INTERIOR</strong></td><td>Amarone Full Merino Leather</td></tr>
+                    <tr><td><strong>TRANSMISSION</strong></td><td>8-Speed Sport Automatic</td></tr>
+                    <tr><td><strong>ENGINE</strong></td><td>4.4L BMW TwinPower Turbo V8</td></tr>
                 </table>
             </div>
 
-            <div class="car-slider" data-current-slide="0">
+            <div class="car-slider">
                 <button class="slider-btn prev-btn">&#10094;</button>
                 
                 <div class="slider-wrapper">
-                    <img class="slider-img active" src="images/sedan1.jpg" alt="M5 View 1">
-                    <img class="slider-img" src="images/bmwinterior2.webp" alt="M5 View 2">
+                    <img class="slider-img zoom-pointer active" src="images/7series1.jpg" alt="7 Series Front View">
+                    <img class="slider-img zoom-pointer" src="images/7series2.jpg" alt="7 Series Rear Profile">
+                    <img class="slider-img zoom-pointer" src="images/7series3.jpg" alt="7 Series Rear Executive Lounge">
                 </div>
 
                 <button class="slider-btn next-btn">&#10095;</button>
@@ -88,10 +89,15 @@
         <a href="engines.html">Next (Engines)</a>
     </section>
 
+    <div id="lightbox" class="lightbox-overlay">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-target-img" src="" alt="Enlarged view">
+    </div>
+
     <footer>
         <p>© 2026 BMW Website</p>
     </footer>
 
-    <script src="js/showroom.js"></script>
+    <script src="css/js/showroom.js"></script>
 </body>
 </html>
