@@ -1,21 +1,27 @@
+
 let slides = document.querySelectorAll(".slide");
 let index = 0;
 
 function showSlide() {
+    // If the browser can't find slides on the page, stop running to avoid errors
     if (slides.length === 0) return;
 
-    // Remove the 'active' class from all slides
-    slides.forEach(slide => slide.classList.remove("active"));
+    // 1. Reset all slides: hide them and push them to the background
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+        slide.style.zIndex = "1"; 
+    });
 
-    // Add the 'active' class to the current slide index
+    // 2. Target the current slide: make it visible and bring it to the very front
     slides[index].classList.add("active");
+    slides[index].style.zIndex = "10";
 
-    // Advance to the next slide, looping back to 0 if we hit the end
+    // 3. Increment index and safely loop back to 0 at the end of the slide deck
     index = (index + 1) % slides.length;
 }
 
-// Run once immediately so the page doesn't look empty for 3 seconds
+// Fire once immediately so the user doesn't stare at a blank box for 3 seconds
 showSlide();
 
-// Automatically trigger the loop every 3000ms (3 seconds)
+// Smoothly trigger the function every 3000 milliseconds (3 seconds)
 setInterval(showSlide, 3000);
