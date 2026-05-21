@@ -9,7 +9,7 @@ body {
 }
 
 .content {
-    max-width: 1100px;
+    max-width: 1250px; /* Globally wider for premium breathability */
     margin: 40px auto;
     padding: 0 20px;
     text-align: center;
@@ -48,7 +48,6 @@ nav a.active {
     border-bottom: 3px solid #0066cc; 
 }
 
-/* BUTTONS NAVIGATION LINE */
 .buttons {
     text-align: center;   
     margin: 40px 20px;         
@@ -79,13 +78,69 @@ footer {
     font-size: 0.9rem;
 }
 
+/* ==========================================================================
+   MODELS GRID (Main Page Content Boxes)
+   ========================================================================== */
+.models-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.model-box {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.model-box img {
+    width: 250px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
 
 /* ==========================================================================
-   SHOWROOM & CAR SLIDER STYLES (CRITICAL LAYER FIX)
+   ✅ FIXED: AUTOMATIC SLIDESHOW STYLES FOR MAIN MODELS.HTML PAGE
    ========================================================================== */
+.slideshow {
+    position: relative;       
+    max-width: 700px;         /* Keeps the main page slideshow container centered and bounded */
+    height: 400px;            
+    margin: 40px auto;        
+    overflow: hidden;         
+    border-radius: 8px;       
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15); 
+}
 
-.showroom-container {
-    max-width: 1100px;
+/* Force the main page automatic slides to overlap like cards */
+.slide {
+    position: absolute !important;       
+    top: 0;
+    left: 0;
+    width: 100% !important;              
+    height: 100% !important;
+    object-fit: cover;        
+    opacity: 0;               
+    transition: opacity 0.8s ease-in-out; 
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1 !important;               
+    z-index: 2;
+}
+
+
+/* ==========================================================================
+   ENLARGED SHOWROOM & CAR SLIDER STYLES (For Sedan, SUV, Coupe Pages)
+   ========================================================================== */
+.showroom-container.enlarged-view {
+    max-width: 1250px; 
     margin: 40px auto;
     padding: 0 20px;
 }
@@ -100,32 +155,32 @@ footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 40px;
-    margin: 40px 0;
+    gap: 50px; 
+    margin: 50px 0;
     text-align: left;
     background: white;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    padding: 35px; 
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.06);
 }
 
 .specs-side {
-    flex: 1;
+    flex: 1.1; 
 }
 
 .specs-side h2 {
     margin-top: 0;
-    font-size: 1.8rem;
+    font-size: 2rem; 
     color: #111;
 }
 
 .status-tag {
     display: inline-block;
-    padding: 5px 12px;
-    font-size: 0.8rem;
+    padding: 6px 14px;
+    font-size: 0.85rem;
     font-weight: bold;
     border-radius: 4px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .status-tag.available {
@@ -144,9 +199,9 @@ footer {
 }
 
 .specs-table td {
-    padding: 10px 0;
+    padding: 12px 0; 
     border-bottom: 1px solid #eee;
-    font-size: 0.95rem;
+    font-size: 1rem;
 }
 
 .specs-table td:first-child {
@@ -154,29 +209,26 @@ footer {
     width: 35%;
 }
 
-/* Right Side Slider Container Box */
 .car-slider {
-    flex: 1;
+    flex: 1.3; 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
+    gap: 20px;
     position: relative;
 }
 
-/* The frame box holding images */
 .slider-wrapper {
-    position: relative; /* Essential context for absolute child layout */
+    position: relative; 
     width: 100%;
-    height: 320px;
+    height: 420px; 
     overflow: hidden;
-    border-radius: 6px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
 }
 
-/* Force all images to occupy the exact same absolute space */
 .slider-img {
-    position: absolute !important; /* Forces layout overlap */
+    position: absolute !important; 
     top: 0;
     left: 0;
     width: 100%;
@@ -187,40 +239,89 @@ footer {
     z-index: 1;
 }
 
-/* Make only the active slider image pop to visibility */
 .slider-img.active {
     opacity: 1 !important;
     z-index: 2;
 }
 
-/* Navigation Arrow Buttons */
+.zoom-pointer {
+    cursor: zoom-in;
+}
+
+.zoom-pointer:hover {
+    filter: brightness(0.95); 
+}
+
 .slider-btn {
     background: #111;
     color: white;
     border: none;
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s ease, transform 0.1s ease;
+    transition: all 0.2s ease;
     z-index: 10;
 }
 
 .slider-btn:hover {
     background: #0066cc;
-}
-
-.slider-btn:active {
-    transform: scale(0.95);
+    transform: scale(1.05);
 }
 
 .section-divider {
     border: 0;
     height: 1px;
-    background: #e2e4e9;
-    margin: 50px 0;
+    background: #dcdfe4;
+    margin: 60px 0;
+}
+
+/* ==========================================================================
+   FULL SCREEN LIGHTBOX OVERLAY
+   ========================================================================== */
+.lightbox-overlay {
+    display: none; 
+    position: fixed;
+    z-index: 9999; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.92); 
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-content {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    animation: zoomAnimation 0.25s ease-out; 
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: #fff;
+    font-size: 50px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    user-select: none;
+}
+
+.lightbox-close:hover {
+    color: #0066cc;
+}
+
+@keyframes zoomAnimation {
+    from { transform: scale(0.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
 }
