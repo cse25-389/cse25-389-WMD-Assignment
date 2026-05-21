@@ -23,7 +23,6 @@
         <p class="subtitle">Aggressive sporting lines engineered for high speed tracking</p>
 
         <div class="showroom-item">
-            
             <div class="specs-side">
                 <h2>2024 BMW M4 Competition</h2>
                 <div class="status-tag available">AVAILABLE</div>
@@ -38,30 +37,26 @@
             </div>
 
             <div class="car-slider">
-                <button class="slider-btn prev-btn">&#10094;</button>
+                <button class="slider-btn prev-btn" onclick="changeSlide(this, -1)">&#10094;</button>
                 
                 <div class="slider-wrapper">
-                    <img class="slider-img zoom-pointer active" src="images/coupe1.jpg" alt="M4 Front Profile">
-                    <img class="slider-img zoom-pointer" src="images/bmwm4back.jpg" alt="M4 Back Profile">
-                    <img class="slider-img zoom-pointer" src="images/bmwm4interior3.jpg" alt="M4 Interior Cockpit">
-                </div>
+                    <img class="slider-img zoom-pointer active" src="images/coupe1.jpg" alt="M4 Coupe Front View">
+                    </div>
 
-                <button class="slider-btn next-btn">&#10095;</button>
+                <button class="slider-btn next-btn" onclick="changeSlide(this, 1)">&#10095;</button>
             </div>
-
         </div>
 
         <hr class="section-divider">
 
         <div class="showroom-item">
-            
             <div class="specs-side">
-                <h2>2023 BMW M8 Competition</h2>
-                <div class="status-tag sold">SOLD</div>
+                <h2>2024 BMW M8 Competition</h2>
+                <div class="status-tag available">AVAILABLE</div>
                 
                 <table class="specs-table">
-                    <tr><td><strong>MILEAGE</strong></td><td>18,200</td></tr>
-                    <tr><td><strong>EXTERIOR</strong></td><td>Frozen Deep Green Metallic</td></tr>
+                    <tr><td><strong>MILEAGE</strong></td><td>920</td></tr>
+                    <tr><td><strong>EXTERIOR</strong></td><td>Brands Hatch Grey Metallic</td></tr>
                     <tr><td><strong>INTERIOR</strong></td><td>Taruma Brown Full Merino Leather</td></tr>
                     <tr><td><strong>TRANSMISSION</strong></td><td>8-Speed M Steptronic</td></tr>
                     <tr><td><strong>ENGINE</strong></td><td>4.4L V8 TwinPower Turbo</td></tr>
@@ -69,20 +64,17 @@
             </div>
 
             <div class="car-slider">
-                <button class="slider-btn prev-btn">&#10094;</button>
+                <button class="slider-btn prev-btn" onclick="changeSlide(this, -1)">&#10094;</button>
                 
                 <div class="slider-wrapper">
-                    <img class="slider-img zoom-pointer active" src="images/bmwm8best.jpg" alt="M8 Coupe Front">
-                    <img class="slider-img zoom-pointer" src="images/bmwm8interior2.jpg" alt="M8 Coupe Rear View">
-                    <img class="slider-img zoom-pointer" src="images/bmwm8interior11.jpg" alt="M8 Coupe Interior">
-                    <img class="slider-img zoom-pointer" src="images/bmwm8back.jpg" alt="M8 Coupe Interior">
+                    <img class="slider-img zoom-pointer active" src="images/m8-1.jpg" alt="M8 Coupe Front">
+                    <img class="slider-img zoom-pointer" src="images/m8-2.jpg" alt="M8 Coupe Rear View">
+                    <img class="slider-img zoom-pointer" src="images/m8-3.jpg" alt="M8 Coupe Interior">
                 </div>
 
-                <button class="slider-btn next-btn">&#10095;</button>
+                <button class="slider-btn next-btn" onclick="changeSlide(this, 1)">&#10095;</button>
             </div>
-
         </div>
-
     </main>
 
     <section class="buttons">
@@ -95,7 +87,7 @@
         <img class="lightbox-content" id="lightbox-target-img" src="" alt="Enlarged view">
     </div>
 
-<div class="floating-booking-widget">
+    <div class="floating-booking-widget">
         <a href="contact.html">For Bookings & Info</a>
     </div>
 
