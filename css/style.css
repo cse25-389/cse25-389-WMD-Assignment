@@ -501,3 +501,60 @@ footer {
     .models-grid { flex-direction: column; padding: 0 20px; }
     .slideshow { height: 300px; }
 }
+
+
+/* ==========================================================================
+   📩 SUCCESS POPUP MODAL (Booking Page)
+   ========================================================================== */
+.popup-modal-overlay {
+    display: none;             /* 🛑 CRITICAL: Hides the popup on page load */
+    position: fixed;           /* Floats on top of the entire screen */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85); /* Smooth dark tinted background */
+    z-index: 100000;           /* Sits above everything else */
+    justify-content: center;
+    align-items: center;
+}
+
+/* The card container box inside the popup screen */
+.popup-modal-box {
+    background-color: #0b0c10;
+    border: 1px solid #2d3135;
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.popup-modal-box h3 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    color: #ffffff;
+}
+
+.popup-modal-box p {
+    color: #a1a1a6;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* The close button inside the message box */
+.popup-close-btn {
+    padding: 12px 30px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.popup-close-btn:hover {
+    background-color: #0052a3;
+}
