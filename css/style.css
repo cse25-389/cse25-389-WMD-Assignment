@@ -106,7 +106,6 @@ nav a.active {
     border-color: #0066cc;
 }
 
-/* Strict constraint to force awfully big home images into place */
 .car img, .engine img {
     width: 100%;
     height: 180px;
@@ -128,7 +127,7 @@ nav a.active {
 }
 
 /* ==========================================================================
-   4. MODELS GRID (RESTORED LEFT-TO-RIGHT GRID)
+   4. MODELS GRID (LEFT-TO-RIGHT GRID)
    ========================================================================== */
 .models-grid {
     display: flex;
@@ -153,7 +152,6 @@ nav a.active {
     border-color: #0066cc;
 }
 
-/* Fixed image sizing on main models grid cards */
 .model-box img {
     width: 100%;
     height: 160px;
@@ -169,34 +167,32 @@ nav a.active {
 }
 
 /* ==========================================================================
-   5. FIXED MAIN AUTOMATIC SLIDESHOW (MODELS PAGE)
+   5. AUTOMATIC SLIDESHOW TIMER LOOP (MODELS PAGE)
    ========================================================================== */
 .slideshow {
     position: relative;       /* CRITICAL: Allows absolute child images to layer */
     max-width: 750px;         
-    height: 420px;            /* Locked height boundary frame */
+    height: 420px;            
     margin: 50px auto;        
-    overflow: hidden;         /* Completely clips spilled pixel structures */
+    overflow: hidden;         
     border-radius: 12px;       
     box-shadow: 0 12px 40px rgba(0,0,0,0.5);
     border: 1px solid #2d3135;
 }
 
-/* All slides stacked on top of each other */
 .slide {
     position: absolute;       
     top: 0;
     left: 0;
     width: 100%;              
     height: 100%;
-    object-fit: cover;        /* Prevents massive high-res pictures from squeezing */
-    opacity: 0;               /* Non-active items remain completely invisible */
-    transition: opacity 0.8s ease-in-out; /* Premium fade transition layout */
+    object-fit: cover;        
+    opacity: 0;               
+    transition: opacity 0.8s ease-in-out; 
 }
 
-/* Revealed active target view layout style assignment flag */
 .slide.active {
-    opacity: 1;               /* Reveals ONLY the current active image */
+    opacity: 1;               
 }
 
 /* ==========================================================================
@@ -222,7 +218,6 @@ nav a.active {
     font-size: 1.1rem;
 }
 
-/* Top to bottom listing container wrapper card */
 .showroom-item {
     display: flex;
     background-color: #0b0c10;
@@ -233,7 +228,6 @@ nav a.active {
     box-shadow: 0 15px 35px rgba(0,0,0,0.4);
 }
 
-/* Specs (Left Side) */
 .specs-side {
     flex: 1;
     padding: 45px;
@@ -280,7 +274,6 @@ nav a.active {
     width: 35%;
 }
 
-/* Arrow Controlled Photo Gallery (Right Side) */
 .car-slider {
     flex: 1.4;
     position: relative;
@@ -290,7 +283,7 @@ nav a.active {
 .slider-wrapper {
     width: 100%;
     height: 100%;
-    min-height: 480px;        /* Strict vertical lock constraints */
+    min-height: 480px;        
     position: relative;
 }
 
@@ -300,7 +293,7 @@ nav a.active {
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;         /* Constrains all big images to size inside the wrapper window */
+    object-fit: cover;         
     opacity: 0;
     transition: opacity 0.4s ease-in-out;
 }
@@ -309,7 +302,6 @@ nav a.active {
     opacity: 1;
 }
 
-/* Slider Arrow Controls */
 .slider-btn {
     position: absolute;
     top: 50%;
@@ -336,8 +328,14 @@ nav a.active {
 /* ==========================================================================
    7. BOOKING SYSTEM & INQUIRY FORM LAYOUT
    ========================================================================== */
+/* ✅ TARGETS ONLY THE BOOKING PAGE BODY TO INJECT THE SCREEN BACKDROP BACKGROUND */
+body.contact-bg-page {
+    background: linear-gradient(rgba(26, 29, 32, 0.85), rgba(26, 29, 32, 0.85)), 
+                url('../images/bmwm4back.jpg') center/cover no-repeat fixed;
+}
+
 .booking-card {
-    max-width: 580px;          /* Restricts booking card layout sizing safely */
+    max-width: 580px;          
     margin: 40px auto;
     background-color: #0b0c10;
     padding: 40px;
@@ -395,12 +393,11 @@ nav a.active {
     background-color: #0052a3;
 }
 
-/* FLOATING RESERVATION CORNER BUTTON WIDGET */
 .floating-booking-widget {
     position: fixed;
     bottom: 30px;
     right: 30px;
-    z-index: 999;              /* Floats layout element on absolute top stack layer */
+    z-index: 999;              
 }
 
 .floating-booking-widget a {
@@ -409,4 +406,98 @@ nav a.active {
     color: white;
     text-decoration: none;
     padding: 14px 24px;
-    border
+    border-radius: 30px;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.floating-booking-widget a:hover {
+    background-color: #0052a3;
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   8. LIGHTBOX MODAL OVERLAY (Hides the phantom image under slideshow)
+   ========================================================================== */
+.lightbox-overlay {
+    display: none;             /* CRITICAL: Permanently hides that phantom image by default */
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100vw; 
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.92); /* Rich backdrop tint blackout screen */
+    z-index: 99999;            /* Ensures it floats completely above header bars */
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-content {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;       
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+    border: 2px solid #2d3135;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: #aaaaaa;
+    font-size: 50px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.lightbox-close:hover {
+    color: white;
+}
+
+/* ==========================================================================
+   9. GLOBAL PAGE NAVIGATION ACTION BUTTONS & FOOTERS
+   ========================================================================== */
+.buttons {
+    text-align: center;   
+    margin: 50px 20px;         
+}
+
+.buttons a {
+    display: inline-block;   
+    padding: 12px 28px;      
+    margin: 0 10px;            
+    background-color: #0b0c10; 
+    color: white;            
+    text-decoration: none;   
+    border-radius: 25px; 
+    font-weight: 700;
+    border: 1px solid #2d3135;
+    transition: all 0.2s ease;
+}
+
+.buttons a:hover {
+    background-color: #0066cc;  
+    border-color: #0066cc;
+}
+
+footer {
+    background-color: #0b0c10;
+    color: #8e8e93;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+    border-top: 1px solid #2d3135;
+}
+
+/* ==========================================================================
+   10. RESPONSIVE DESIGN VIEWPORT ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 950px) {
+    .showroom-item { flex-direction: column; }
+    .slider-wrapper { min-height: 350px; }
+    .models-grid { flex-direction: column; padding: 0 20px; }
+    .slideshow { height: 300px; }
+}
