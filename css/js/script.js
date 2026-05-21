@@ -1,27 +1,50 @@
-
+// ==========================================================================
+// PART 1: AUTOMATIC SLIDESHOW LOGIC
+// ==========================================================================
 let slides = document.querySelectorAll(".slide");
 let index = 0;
 
 function showSlide() {
-    // If the browser can't find slides on the page, stop running to avoid errors
     if (slides.length === 0) return;
 
-    // 1. Reset all slides: hide them and push them to the background
-    slides.forEach(slide => {
-        slide.classList.remove("active");
-        slide.style.zIndex = "1"; 
-    });
-
-    // 2. Target the current slide: make it visible and bring it to the very front
+    slides.forEach(slide => slide.classList.remove("active"));
     slides[index].classList.add("active");
-    slides[index].style.zIndex = "10";
-
-    // 3. Increment index and safely loop back to 0 at the end of the slide deck
     index = (index + 1) % slides.length;
 }
 
-// Fire once immediately so the user doesn't stare at a blank box for 3 seconds
 showSlide();
-
-// Smoothly trigger the function every 3000 milliseconds (3 seconds)
 setInterval(showSlide, 3000);
+
+
+// ==========================================================================
+// PART 2: CLICK-TO-ZOOM FULL SCREEN LOGIC
+// ==========================================================================
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-target-img');
+const closeBtn = document.querySelector('.lightbox-close');
+const clickableImages = document.querySelectorAll('.zoom-pointer');
+
+// Open image full screen when clicked
+clickableImages.forEach(img => {
+    img.addEventListener('click', () => {
+        lightbox.style.display = 'flex'; // Make the overlay pop up
+        lightboxImg.src = img.src;      // Set the full-screen source to match the image
+        lightboxImg.alt = img.alt;
+    });
+});
+
+// Close full screen overlay when clicking the 'X' button
+if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+        lightbox.style.display = 'none';
+    });
+}
+
+// Close full screen overlay automatically if the user clicks anywhere on the dark backdrop
+if (lightbox) {
+    lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) {
+            lightbox.style.display = 'none';
+        }
+    });
+}
