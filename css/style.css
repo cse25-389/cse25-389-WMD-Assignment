@@ -1,13 +1,13 @@
-/* GENERAL PAGE STYLE */
+/* ==========================================================================
+   GLOBAL PAGES & NAVIGATION STYLES
+   ========================================================================== */
 body {
-    /* A slightly darker, premium matte grey background */
-    background-color: #e2e4e9;  
+    background-color: #e2e4e9; /* Sleek, premium slightly darker matte grey */
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; 
     margin: 0; 
-    color: #2d3135; /* Soft charcoal text */
+    color: #2d3135; 
 }
 
-/* CONTAINER FOR ALL INNER CONTENT */
 .content {
     max-width: 1100px;
     margin: 40px auto;
@@ -15,7 +15,6 @@ body {
     text-align: center;
 }
 
-/* HEADER / NAVBAR */
 header {
     display: flex;  
     justify-content: space-between; 
@@ -31,7 +30,6 @@ header {
     letter-spacing: 1px;
 }
 
-/* NAVIGATION LINKS */
 nav a {
     color: #ccc;            
     margin-left: 20px;       
@@ -50,87 +48,7 @@ nav a.active {
     border-bottom: 3px solid #0066cc; 
 }
 
-/* HERO SECTION */
-.hero {
-    height: 400px;
-    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('../images/banner.jpg') center/cover no-repeat;
-    color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-
-.hero h1 {
-    font-size: 3rem;
-    margin-bottom: 10px;
-}
-
-/* CARS / ENGINE FLEX CARDS */
-.car-container, .engine-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 30px;
-    margin-top: 30px;
-}
-
-.car, .engine {
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    padding: 20px;
-    width: 300px;
-    transition: transform 0.3s ease;
-}
-
-.car:hover, .engine:hover {
-    transform: translateY(-5px);
-}
-
-.car img, .engine img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover; 
-    border-radius: 6px;
-    margin-top: 15px;
-}
-
-/* MODELS GRID */
-.models-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 30px;
-    margin: 40px 0;
-}
-
-.model-box {
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-}
-
-.model-box img {
-    width: 250px;
-    height: 160px;
-    object-fit: cover;
-    border-radius: 5px;
-}
-
-/* ABOUT SECTION */
-.about-img {
-    width: 100%;
-    max-width: 700px;
-    height: auto;
-    border-radius: 8px;
-    margin-top: 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-
-/* BUTTONS SECTION */
+/* BUTTONS NAVIGATION LINE */
 .buttons {
     text-align: center;   
     margin: 40px 20px;         
@@ -152,7 +70,6 @@ nav a.active {
     background-color: #0066cc;  
 }
 
-/* FOOTER */
 footer {
     background-color: #111;
     color: #888;
@@ -162,39 +79,11 @@ footer {
     font-size: 0.9rem;
 }
 
-/* ✅ SLIDESHOW CONTAINER */
-.slideshow {
-    position: relative;       
-    max-width: 700px;         
-    height: 400px;            
-    margin: 40px auto;        
-    overflow: hidden;         
-    border-radius: 8px;       
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15); 
-}
-
-/* ✅ INDIVIDUAL SLIDES */
-.slide {
-    position: absolute;       
-    top: 0;
-    left: 0;
-    width: 100%;              
-    height: 100%;
-    object-fit: cover;        
-    opacity: 0;               
-    transition: opacity 0.8s ease-in-out; 
-}
-
-/* ✅ THE CURRENT ACTIVE SLIDE */
-.slide.active {
-    opacity: 1;               
-}
 
 /* ==========================================================================
-   SHOWROOM & CAR SLIDER LAYOUT 
+   SHOWROOM & CAR SLIDER STYLES (CRITICAL LAYER FIX)
    ========================================================================== */
 
-/* Main Layout Wrapper */
 .showroom-container {
     max-width: 1100px;
     margin: 40px auto;
@@ -207,7 +96,6 @@ footer {
     margin-bottom: 40px;
 }
 
-/* Individual Vehicle Item Row */
 .showroom-item {
     display: flex;
     align-items: center;
@@ -221,7 +109,6 @@ footer {
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
-/* Left Specs Panel */
 .specs-side {
     flex: 1;
 }
@@ -232,7 +119,6 @@ footer {
     color: #111;
 }
 
-/* Availability Badges */
 .status-tag {
     display: inline-block;
     padding: 5px 12px;
@@ -252,7 +138,6 @@ footer {
     color: #c5221f;
 }
 
-/* Specifications Table */
 .specs-table {
     width: 100%;
     border-collapse: collapse;
@@ -269,7 +154,7 @@ footer {
     width: 35%;
 }
 
-/* Right Side Slider Box */
+/* Right Side Slider Container Box */
 .car-slider {
     flex: 1;
     display: flex;
@@ -279,19 +164,19 @@ footer {
     position: relative;
 }
 
-/* The Frame holding the stacked images */
+/* The frame box holding images */
 .slider-wrapper {
-    position: relative;
+    position: relative; /* Essential context for absolute child layout */
     width: 100%;
-    height: 300px;
+    height: 320px;
     overflow: hidden;
     border-radius: 6px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
-/* Images hidden by default */
+/* Force all images to occupy the exact same absolute space */
 .slider-img {
-    position: absolute;
+    position: absolute !important; /* Forces layout overlap */
     top: 0;
     left: 0;
     width: 100%;
@@ -302,9 +187,9 @@ footer {
     z-index: 1;
 }
 
-/* Active Image visible on top */
+/* Make only the active slider image pop to visibility */
 .slider-img.active {
-    opacity: 1;
+    opacity: 1 !important;
     z-index: 2;
 }
 
@@ -333,7 +218,6 @@ footer {
     transform: scale(0.95);
 }
 
-/* Section Divider Line */
 .section-divider {
     border: 0;
     height: 1px;
