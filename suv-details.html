@@ -18,7 +18,7 @@
         </nav>
     </header>
 
-    <main class="showroom-container">
+    <main class="showroom-container enlarged-view">
         <h1>BMW Sports Activity Vehicles (SUVs)</h1>
         <p class="subtitle">Luxury meets versatile engineering</p>
 
@@ -41,9 +41,9 @@
                 <button class="slider-btn prev-btn">&#10094;</button>
                 
                 <div class="slider-wrapper">
-                    <img class="slider-img active" src="images/x5-1.jpg" alt="X5 Front View">
-                    <img class="slider-img" src="images/x5-2.jpg" alt="X5 Rear View">
-                    <img class="slider-img" src="images/x5-3.jpg" alt="X5 Interior">
+                    <img class="slider-img zoom-pointer active" src="images/x5-1.jpg" alt="X5 Front View">
+                    <img class="slider-img zoom-pointer" src="images/x5-2.jpg" alt="X5 Rear View">
+                    <img class="slider-img zoom-pointer" src="images/x5-3.jpg" alt="X5 Interior">
                 </div>
 
                 <button class="slider-btn next-btn">&#10095;</button>
@@ -72,11 +72,11 @@
                 <button class="slider-btn prev-btn">&#10094;</button>
                 
                 <div class="slider-wrapper">
-                    <img class="slider-img active" src="images/bmwx7sidebest.jpg" alt="X7 side View">
-                    <img class="slider-img" src="images/bmwx7side1.jpg" alt="X7 side view1">
-                    <img class="slider-img" src="images/bmwx7back.jpg" alt="X7 back View">
-                    <img class="slider-img" src="images/bmwx7interior1.jpg" alt="X7 Inside Cabin">
-                    <img class="slider-img" src="images/bmwx7interior.jpg" alt="X7 Inside Cabin1">
+                    <img class="slider-img zoom-pointer active" src="images/bmwx7sidebest.jpg" alt="X7 side View">
+                    <img class="slider-img zoom-pointer" src="images/bmwx7side1.jpg" alt="X7 side view1">
+                    <img class="slider-img zoom-pointer" src="images/bmwx7back.jpg" alt="X7 back View">
+                    <img class="slider-img zoom-pointer" src="images/bmwx7interior1.jpg" alt="X7 Inside Cabin">
+                    <img class="slider-img zoom-pointer" src="images/bmwx7interior.jpg" alt="X7 Inside Cabin1">
                 </div>
 
                 <button class="slider-btn next-btn">&#10095;</button>
@@ -90,6 +90,11 @@
         <a href="models.html">Back to Models</a>
         <a href="engines.html">Next (Engines)</a>
     </section>
+
+    <div id="lightbox" class="lightbox-overlay">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-target-img" src="" alt="Enlarged view">
+    </div>
 
     <footer>
         <p>© 2026 BMW Website</p>
