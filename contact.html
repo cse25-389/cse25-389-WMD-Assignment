@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Motors - Bookings</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">BMW</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="models.html">Models</a>
+            <a href="engines.html">Engines</a>
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        <h1>Vehicle Bookings & Inquiries</h1>
+        <p class="subtitle">Secure your showcase reservation or schedule an executive consultation</p>
+
+        <div class="booking-card">
+            <form id="carBookingForm" class="booking-form" onsubmit="handleFormSubmit(event)">
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your first and last name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="emailAddress">Email Address</label>
+                    <input type="email" id="emailAddress" placeholder="example@domain.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="carSelection">Select Available Vehicle</label>
+                    <select id="carSelection" required>
+                        <option value="" disabled selected>-- Choose a BMW Model --</option>
+                        <optgroup label="Sports Activity Vehicles (SUVs)">
+                            <option value="X5 M Competition">2024 BMW X5 M Competition</option>
+                            <option value="X7 xDrive40i">2023 BMW X7 xDrive40i</option>
+                        </optgroup>
+                        <optgroup label="Luxury Sedans">
+                            <option value="M5 Competition">2024 BMW M5 Competition</option>
+                            <option value="760i xDrive">2023 BMW 760i xDrive</option>
+                        </optgroup>
+                        <optgroup label="High Performance Coupes">
+                            <option value="M4 Competition">2024 BMW M4 Competition</option>
+                            <option value="M8 Competition Coupe">2023 BMW M8 Competition</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Booking Request</button>
+            </form>
+        </div>
+    </main>
+
+    <div id="successModal" class="popup-modal-overlay">
+        <div class="popup-modal-box">
+            <h3>Submission Received!</h3>
+            <p>Thank you for choosing Elite Motors. Your booking inquiry details have been saved, and an executive concierge team member will review your request shortly.</p>
+            <button class="popup-close-btn" onclick="closeSuccessModal()">Close Window</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 BMW Website</p>
+    </footer>
+
+    <script>
+        function handleFormSubmit(event) {
+            // Stop the page from trying to redirect to an external file pathway destination
+            event.preventDefault();
+
+            // Reveal the confirmation modal popup box container
+            document.getElementById('successModal').style.display = 'flex';
+        }
+
+        function closeSuccessModal() {
+            // Dismiss popup box overlay window view
+            document.getElementById('successModal').style.display = 'none';
+
+            // Reset all values inside input element boxes automatically
+            document.getElementById('carBookingForm').reset();
+        }
+    </script>
+</body>
+</html>
