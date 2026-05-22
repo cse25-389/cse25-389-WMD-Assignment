@@ -8,10 +8,9 @@
 </head>
 <body>
 
-    <!-- MAIN NAV HEADER (Restored Navigation and Links) -->
+    <!-- RESTORED NAVIGATION HEADER -->
     <header class="main-header">
         <div class="logo-container">
-            <!-- Uses your local directory image file path -->
             <img src="logo.png" alt="Dealership Logo" class="brand-logo">
         </div>
         <nav class="nav-links">
@@ -22,7 +21,7 @@
         </nav>
     </header>
 
-    <!-- CUSTOMER ATTRACTION TAGLINE SECTION -->
+    <!-- ATTENTION-GRABBING HERO BANNER -->
     <section class="hero-attraction-banner">
         <div class="hero-text-content">
             <h1>ENGINEERED FOR <span class="accent-highlight">PERFECTION</span></h1>
@@ -30,21 +29,20 @@
         </div>
     </section>
 
-    <!-- AUTOMATIC BANNER SLIDESHOW OVERLAY (Hooks up to script.js) -->
+    <!-- AUTOMATIC BANNER SLIDESHOW CONTAINER -->
     <main class="slideshow">
         <div class="slideshow-viewport">
-            <!-- Restored original banner image as base slide -->
             <img class="slide active zoom-pointer" src="banner.jpg" alt="Featured Elite Vehicle Spotlight">
         </div>
     </main>
 
-    <!-- CLICKABLE CATEGORY SELECTOR CARDS (Restored Original Images) -->
+    <!-- INTERACTIVE CATEGORY CARDS -->
     <section class="category-showcase-section">
         <h2 class="section-title">Explore Our Collections</h2>
         
         <div class="categories-grid-container">
             
-            <!-- 1. SEDAN DETAILS LINK -->
+            <!-- 1. FIXED SEDAN LINK -->
             <a href="sedan-details.html" class="interactive-card-wrapper">
                 <div class="category-preview-card">
                     <img src="sedan-thumbnail.jpg" alt="Luxury Sedans">
@@ -80,7 +78,7 @@
         </div>
     </section>
 
-    <!-- NAVIGATION UTILITY FOOTER -->
+    <!-- BOTTOM FOOTER ROUTING UTILITIES -->
     <footer class="app-utility-footer">
         <div class="footer-routing-controls">
             <a href="about.html" class="flow-btn prev-btn">&larr; Previous (About Us)</a>
@@ -92,13 +90,15 @@
         </div>
     </footer>
 
-    <!-- INTERACTION STYLING FOR NEW LAYOUT SECTIONS -->
+    <!-- CSS ISOLATION LAYER FOR THE NEW ELEMENTS ONLY -->
     <style>
+        /* This ruleset targets only the new hero banner elements, leaving your header styles completely alone */
         .hero-attraction-banner {
             background-color: #0b0b0b;
             padding: 55px 20px;
             text-align: center;
             border-bottom: 2px solid #1a1a1a;
+            margin-top: 10px;
         }
         .hero-text-content h1 {
             font-size: 2.6rem;
@@ -168,7 +168,6 @@
             font-size: 0.9rem;
             font-weight: bold;
         }
-        /* Card Hover Effects */
         .interactive-card-wrapper:hover .category-preview-card {
             transform: translateY(-8px);
             border-color: #ff0000;
