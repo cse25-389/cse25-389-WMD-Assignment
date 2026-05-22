@@ -287,20 +287,21 @@ nav a.active {
     height: 100%;
     min-height: 480px;        
     position: relative;
+    overflow: hidden;
 }
 
+/* Hide all images entirely by default so they don't block clicks */
 .slider-img {
-    position: absolute;
-    top: 0;
-    left: 0;
+    display: none;
     width: 100%;
     height: 100%;
     object-fit: cover;         
-    opacity: 0;
     transition: opacity 0.4s ease-in-out;
 }
 
+/* Display only the active slide item clearly */
 .slider-img.active {
+    display: block;
     opacity: 1;
 }
 
