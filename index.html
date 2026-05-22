@@ -3,79 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elite Motors - Home</title>
-    <link rel="stylesheet" href="style.css">
+    <title>BMW Home</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- NAV HEADER (Inheriting global styles directly from style.css) -->
-    <header class="main-header">
-        <div class="logo-container">
-            <img src="logo.png" alt="Dealership Logo" class="brand-logo">
-        </div>
-        <nav class="nav-links">
-            <a href="index.html" class="nav-item active">Home</a>
-            <a href="models.html" class="nav-item">Models</a>
-            <a href="engines.html" class="nav-item">Engines</a>
-            <a href="about.html" class="nav-item">About Us</a>
+    <header>
+        <div class="logo">BMW</div>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="models.html">Models</a>
+            <a href="engines.html">Engines</a>
+            <a href="about.html">About Us</a>
         </nav>
     </header>
 
-    <!-- CLEAN, LIGHTWEIGHT HERO TEXT (No custom CSS, uses global text alignment) -->
-    <section style="text-align: center; padding: 40px 20px;">
-        <h1 style="text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px;">Engineered For Perfection</h1>
-        <p style="color: #888; max-width: 600px; margin: 0 auto;">Explore our handpicked curation of elite high-performance vehicles. Click a category below to discover your next driving obsession.</p>
+    <section class="hero">
+        <h1>Welcome to BMW</h1>
+        <p>The Ultimate Driving Machine</p>
     </section>
 
-    <!-- AUTOMATIC BANNER SLIDESHOW (Matches script.js exactly) -->
-    <main class="slideshow">
-        <div class="slideshow-viewport">
-            <img class="slide active zoom-pointer" src="banner.jpg" alt="Featured Elite Vehicle Spotlight">
+    <main class="content">
+        <h2>Explore Our Categories</h2>
+        <div class="car-container">
+            
+            <!-- CLICKABLE SEDAN CATEGORY -->
+            <a href="sedan-details.html" style="text-decoration: none; color: inherit; display: block;">
+                <div class="car">
+                    <h3>Sedan</h3>
+                    <img src="images/sedan.png" alt="Sedan">
+                </div>
+            </a>
+
+            <!-- CLICKABLE SUV CATEGORY -->
+            <a href="suv-details.html" style="text-decoration: none; color: inherit; display: block;">
+                <div class="car">
+                    <h3>SUV</h3>
+                    <img src="images/suv.png" alt="SUV">
+                </div>
+            </a>
+
+            <!-- CLICKABLE COUPE CATEGORY -->
+            <a href="coupe-details.html" style="text-decoration: none; color: inherit; display: block;">
+                <div class="car">
+                    <h3>Coupe</h3>
+                    <img src="images/coupe.png" alt="Coupe">
+                </div>
+            </a>
+
         </div>
     </main>
 
-    <!-- CLICKABLE CATEGORIES (Using basic HTML anchors around your original elements) -->
-    <section class="categories-container" style="display: flex; justify-content: center; gap: 20px; padding: 40px 20px;">
-        
-        <!-- 1. SEDAN LINK -->
-        <a href="sedan-details.html" style="text-decoration: none; color: inherit; display: block;">
-            <div class="category-card">
-                <img src="sedan-thumbnail.jpg" alt="Luxury Sedans" style="max-width: 100%; height: auto; display: block;">
-                <h3 style="text-align: center; margin-top: 10px;">Sedans</h3>
-            </div>
-        </a>
-
-        <!-- 2. SUV LINK -->
-        <a href="suv-details.html" style="text-decoration: none; color: inherit; display: block;">
-            <div class="category-card">
-                <img src="suv-thumbnail.jpg" alt="Sports Activity Vehicles" style="max-width: 100%; height: auto; display: block;">
-                <h3 style="text-align: center; margin-top: 10px;">SUVs</h3>
-            </div>
-        </a>
-
-        <!-- 3. COUPE LINK -->
-        <a href="coupe-details.html" style="text-decoration: none; color: inherit; display: block;">
-            <div class="category-card">
-                <img src="coupe-thumbnail.jpg" alt="High-Performance Coupes" style="max-width: 100%; height: auto; display: block;">
-                <h3 style="text-align: center; margin-top: 10px;">Coupes</h3>
-            </div>
-        </a>
-
+    <section class="buttons">
+        <a href="about.html">Previous (About)</a>
+        <a href="models.html">Next (Models)</a>
     </section>
 
-    <!-- GLOBAL FOOTER (Inheriting global styles directly from style.css) -->
-    <footer class="main-footer">
-        <div class="footer-routing">
-            <a href="about.html" class="flow-btn">&larr; Previous (About Us)</a>
-            <a href="models.html" class="flow-btn">Next (Models) &rarr;</a>
-        </div>
-        <div class="footer-legal">
-            <p>&copy; 2026 Elite Motors. All Rights Reserved.</p>
-            <p>Inquiries: 267 4927654 | Email: executive@elitemotors-sales.com</p>
+    <div class="floating-booking-widget">
+        <a href="contact.html">For Bookings & Info</a>
+    </div>
+
+    <footer>
+        <p>© 2026 BMW Website. All Rights Reserved.</p>
+        <div class="footer-contacts" style="margin-top: 10px; font-size: 0.85rem; color: #a1a1a6;">
+            <p><strong>Inquiries:</strong> 267 4927654 &nbsp;|&nbsp; <strong>Email:</strong> executive@elitemotors-sales.com</p>
+            <p style="margin-top: 5px; font-size: 0.75rem; color: #8e8e93;">Corporate Tax ID No: TX-984-2041-88</p>
         </div>
     </footer>
 
-    <!-- EXTERNAL SCRIPT LOOP -->
-    <script src="script.js"></script>
 </body>
 </html>
