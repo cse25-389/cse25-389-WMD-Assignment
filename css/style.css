@@ -2,15 +2,16 @@
    1. GLOBAL PAGES & NAVIGATION STYLES
    ========================================================================== */
 body {
-    /* ✅ APPLIES THE TINTED BACKDROP IMAGE TO EVERY SINGLE PAGE GLOBALLY */
+    /* Sets the universal dark background image and font styling across the entire site */
     background: linear-gradient(rgba(26, 29, 32, 0.88), rgba(26, 29, 32, 0.88)), 
                 url('../images/bmwm4back.jpg') center/cover no-repeat fixed;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; 
     margin: 0; 
-    color: #e2e4e9; /* Light grey text so prose reads perfectly on dark layers */
+    color: #e2e4e9; 
 }
 
 .content {
+    /* Centers page text and constrains maximum website layout width */
     max-width: 1250px; 
     margin: 40px auto;
     padding: 0 20px;
@@ -18,22 +19,25 @@ body {
 }
 
 header {
+    /* Formats the navigation bar into a modern row spanning left to right */
     display: flex;  
     justify-content: space-between; 
     align-items: center; 
-    background-color: #0b0c10; /* Near-black header boundary box */
+    background-color: #0b0c10; 
     color: white;
     padding: 15px 40px;
     border-bottom: 1px solid #2d3135;
 }
 
 .logo {
+    /* bolds and styles the primary brand logo text placement */
     font-size: 24px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
 nav a {
+    /* Sets individual layout spacing, color, and padding transitions for text links */
     color: #aaaaaa;            
     margin-left: 20px;       
     text-decoration: none;   
@@ -43,10 +47,12 @@ nav a {
 }
 
 nav a:hover {
+    /* Changes link color to active brand blue when a user mouse-hovers over it */
     color: #0066cc; 
 }
 
 nav a.active {
+    /* Draws a distinct underline effect on the menu link for the page currently being viewed */
     color: white;
     border-bottom: 3px solid #0066cc; 
 }
@@ -55,6 +61,7 @@ nav a.active {
    2. HERO SECTION (HOME PAGE)
    ========================================================================== */
 .hero {
+    /* Creates the large featured header area containing the central banner graphic */
     height: 450px;
     background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('../images/banner.jpg') center/cover no-repeat;
     color: white;
@@ -66,6 +73,7 @@ nav a.active {
 }
 
 .hero h1 {
+    /* Premium text styling and dropping shadow filters behind the primary heading */
     font-size: 3.5rem;
     margin: 0 0 10px 0;
     font-weight: 800;
@@ -74,6 +82,7 @@ nav a.active {
 }
 
 .hero p {
+    /* Styles the smaller secondary tagline located directly under the hero heading */
     font-size: 1.5rem;
     margin: 0;
     font-weight: 300;
@@ -85,6 +94,7 @@ nav a.active {
    3. CATEGORIES GRID WRAPPERS (HOME PAGE)
    ========================================================================== */
 .car-container, .engine-container {
+    /* Displays layout categories in an organized horizontal line row */
     display: flex;
     justify-content: center;
     gap: 30px;
@@ -93,6 +103,7 @@ nav a.active {
 }
 
 .car, .engine {
+    /* Configures the individual card boxes with rounded corners and distinct shadows */
     background-color: #0b0c10;
     border: 1px solid #2d3135;
     border-radius: 12px;
@@ -104,11 +115,13 @@ nav a.active {
 }
 
 .car:hover, .engine:hover {
+    /* Lifts the card and tints the border blue when hovered to signal interactivity */
     transform: translateY(-5px);
     border-color: #0066cc;
 }
 
 .car img, .engine img {
+    /* Auto-crops inventory images cleanly inside card blocks without clipping layout rows */
     width: 100%;
     height: 180px;
     object-fit: cover;
@@ -117,12 +130,14 @@ nav a.active {
 }
 
 .car h3, .engine h2 {
+    /* Typography formatting rules applied for vehicle model title lines */
     margin: 10px 0;
     font-size: 1.4rem;
     color: white;
 }
 
 .engine p {
+    /* Formatting rule for motor summary text on the engineering overview page */
     color: #a1a1a6;
     font-size: 0.95rem;
     line-height: 1.5;
@@ -132,6 +147,7 @@ nav a.active {
    4. MODELS GRID (LEFT-TO-RIGHT GRID)
    ========================================================================== */
 .models-grid {
+    /* Distributes the different car option blocks uniformly horizontally */
     display: flex;
     justify-content: center;
     gap: 30px;
@@ -140,6 +156,7 @@ nav a.active {
 }
 
 .model-box {
+    /* Builds individual display containers housing specific vehicle units */
     background-color: #0b0c10;
     border: 1px solid #2d3135;
     padding: 20px;
@@ -150,11 +167,13 @@ nav a.active {
 }
 
 .model-box:hover {
+    /* Micro-interaction lifting individual vehicles up on hover */
     transform: translateY(-5px);
     border-color: #0066cc;
 }
 
 .model-box img {
+    /* Scales and sizes specific product preview graphics within the display boxes */
     width: 100%;
     height: 160px;
     object-fit: cover;
@@ -163,6 +182,7 @@ nav a.active {
 }
 
 .model-box h3 {
+    /* Labels the distinct titles for individual automotive listings */
     margin: 5px 0;
     font-size: 1.3rem;
     color: white;
@@ -172,35 +192,39 @@ nav a.active {
    5. AUTOMATIC SLIDESHOW TIMER LOOP (MODELS PAGE)
    ========================================================================== */
 .slideshow {
-    position: relative;       /* CRITICAL: Allows absolute child images to layer */
-    max-width: 750px;         
-    height: 420px;            
-    margin: 50px auto;        
-    overflow: hidden;         
+    /* Establishes the bounded frame dimensions to clip running slideshow image elements */
+    position: relative;       
+    max-width: 750px;          
+    height: 420px;             
+    margin: 50px auto;         
+    overflow: hidden;          
     border-radius: 12px;       
     box-shadow: 0 12px 40px rgba(0,0,0,0.5);
     border: 1px solid #2d3135;
 }
 
 .slide {
+    /* Layers slideshow slides directly on top of each other using complete transparency */
     position: absolute;       
     top: 0;
     left: 0;
     width: 100%;              
     height: 100%;
     object-fit: cover;        
-    opacity: 0;               
+    opacity: 0;                
     transition: opacity 0.8s ease-in-out; 
 }
 
 .slide.active {
-    opacity: 1;               
+    /* Brings the targeted current slide graphic into complete visibility smoothly */
+    opacity: 1;                
 }
 
 /* ==========================================================================
    6. DYNAMIC SHOWROOM LAYOUTS (DETAILS SUB-PAGES)
    ========================================================================== */
 .showroom-container {
+    /* Formats text alignment bounds inside dedicated interior car view rows */
     max-width: 1200px;
     margin: 50px auto;
     padding: 0 20px;
@@ -208,6 +232,7 @@ nav a.active {
 }
 
 .showroom-container h1 {
+    /* Sizes major product name headings on dedicated product pages */
     font-size: 2.5rem;
     color: white;
     margin-bottom: 5px;
@@ -215,12 +240,14 @@ nav a.active {
 }
 
 .subtitle {
+    /* Subtle subtitle tracking line formatting below major catalog headings */
     color: #a1a1a6;
     margin-bottom: 40px;
     font-size: 1.1rem;
 }
 
 .showroom-item {
+    /* Splits item listings into side-by-side components using a horizontal structure */
     display: flex;
     background-color: #0b0c10;
     border: 1px solid #2d3135;
@@ -231,12 +258,14 @@ nav a.active {
 }
 
 .specs-side {
+    /* Standardizes inner padding allocations flanking internal spec metrics columns */
     flex: 1;
     padding: 45px;
     background-color: #0f1013;
 }
 
 .specs-side h2 {
+    /* Typography formatting rule applied for the main vehicle header block */
     margin-top: 0;
     font-size: 1.8rem;
     color: white;
@@ -244,6 +273,7 @@ nav a.active {
 }
 
 .status-tag {
+    /* Base badge formatting parameters indicating stock availability flags */
     display: inline-block;
     padding: 6px 14px;
     font-weight: 700;
@@ -252,37 +282,43 @@ nav a.active {
     margin-bottom: 30px;
     letter-spacing: 0.5px;
 }
-.status-tag.available { background-color: #107c41; color: white; }
-.status-tag.sold { background-color: #a80000; color: white; }
+.status-tag.available { background-color: #107c41; color: white; } /* Green background badge */
+.status-tag.sold { background-color: #a80000; color: white; }      /* Red background badge */
 
 .specs-table {
+    /* Spans layout tables fully across designated tracking columns */
     width: 100%;
     border-collapse: collapse;
 }
 
 .specs-table td {
+    /* Standard cell layout padding tracking technical lines inside table rows */
     padding: 14px 0;
     border-bottom: 1px solid #2d3135;
     font-size: 0.95rem;
 }
 
 .specs-table tr:last-child td {
+    /* Hides the bottom border line for the last specification table row */
     border-bottom: none;
 }
 
 .specs-table td:first-child {
+    /* Applies dim grey coloration specifically to standard labels like MILEAGE or ENGINE */
     color: #8e8e93;
     font-weight: 600;
     width: 35%;
 }
 
 .car-slider {
+    /* Positions individual slider images securely inside right-hand preview boxes */
     flex: 1.4;
     position: relative;
     background-color: #000;
 }
 
 .slider-wrapper {
+    /* Initializes box layouts controlling dimensions for product galleries */
     width: 100%;
     height: 100%;
     min-height: 480px;        
@@ -290,8 +326,8 @@ nav a.active {
     overflow: hidden;
 }
 
-/* Hide all images entirely by default so they don't block clicks */
 .slider-img {
+    /* Completely conceals inactive item slides out of layout viewports by default */
     display: none;
     width: 100%;
     height: 100%;
@@ -299,13 +335,14 @@ nav a.active {
     transition: opacity 0.4s ease-in-out;
 }
 
-/* Display only the active slide item clearly */
 .slider-img.active {
+    /* Overrides layout hiding rules to show active vehicles in rotation chains */
     display: block;
     opacity: 1;
 }
 
 .slider-btn {
+    /* Designs left/right interaction controls floating over slider pictures */
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -321,17 +358,19 @@ nav a.active {
 }
 
 .slider-btn:hover {
+    /* Colors standard selection navigation arrows blue on user hover triggers */
     background: #0066cc;
     border-color: #0066cc;
 }
 
-.prev-btn { left: 15px; }
-.next-btn { right: 15px; }
+.prev-btn { left: 15px; } /* Pins the back button to the left side */
+.next-btn { right: 15px; } /* Pins the forward button to the right side */
 
 /* ==========================================================================
    7. BOOKING SYSTEM & INQUIRY FORM LAYOUT
    ========================================================================== */
 .booking-card {
+    /* Styles the background pane holding booking input forms */
     max-width: 580px;          
     margin: 40px auto;
     background-color: #0b0c10;
@@ -343,10 +382,12 @@ nav a.active {
 }
 
 .booking-form .form-group {
+    /* Adds bottom margins between data entry rows inside user forms */
     margin-bottom: 25px;
 }
 
 .booking-form label {
+    /* Styles the input label text sitting directly above each form field */
     display: block;
     margin-bottom: 9px;
     font-weight: 600;
@@ -356,6 +397,7 @@ nav a.active {
 
 .booking-form input, 
 .booking-form select {
+    /* Designs modern text input blanks and dropdown windows with uniform widths */
     width: 100%;
     padding: 14px;
     background-color: #1a1d20;
@@ -369,11 +411,13 @@ nav a.active {
 
 .booking-form input:focus, 
 .booking-form select:focus {
+    /* Highlights text area outlines blue when selected by the user */
     outline: none;
     border-color: #0066cc;
 }
 
 .submit-btn {
+    /* Formats primary action execution panels sending user form inquiries */
     width: 100%;
     padding: 16px;
     background-color: #0066cc;
@@ -387,10 +431,12 @@ nav a.active {
 }
 
 .submit-btn:hover {
+    /* Tints action execution buttons a darker blue when users hover over them */
     background-color: #0052a3;
 }
 
 .floating-booking-widget {
+    /* Pins a sticky customer interaction link to the bottom right of the browser window */
     position: fixed;
     bottom: 30px;
     right: 30px;
@@ -398,6 +444,7 @@ nav a.active {
 }
 
 .floating-booking-widget a {
+    /* Formats the sticky bottom navigation anchor into a clean rounded button */
     display: block;
     background-color: #0066cc;
     color: white;
@@ -410,6 +457,7 @@ nav a.active {
 }
 
 .floating-booking-widget a:hover {
+    /* Slightly enlarges and brightens the floating action widget button on hover */
     background-color: #0052a3;
     transform: scale(1.05);
 }
@@ -418,19 +466,21 @@ nav a.active {
    8. LIGHTBOX MODAL OVERLAY (Full-Screen Image Display Screen)
    ========================================================================== */
 .lightbox-overlay {
-    display: none;             /* CRITICAL: Hidden until image is clicked */
+    /* Creates a dark backdrop layer that covers the entire screen for image viewing */
+    display: none;             
     position: fixed;
     top: 0; 
     left: 0;
     width: 100vw; 
     height: 100vh;
-    background-color: rgba(0, 0, 0, 0.92); /* Dim backdrop tinted overlay blackout */
-    z-index: 99999;            /* Ensures it floats absolutely above all content */
+    background-color: rgba(0, 0, 0, 0.92); 
+    z-index: 99999;            
     justify-content: center;
     align-items: center;
 }
 
 .lightbox-content {
+    /* Constrains the size of magnified images within the lightbox view */
     max-width: 85%;
     max-height: 85%;
     object-fit: contain;       
@@ -440,6 +490,7 @@ nav a.active {
 }
 
 .lightbox-close {
+    /* Positions and sizes the 'X' button used to close full-screen views */
     position: absolute;
     top: 30px;
     right: 40px;
@@ -451,6 +502,7 @@ nav a.active {
 }
 
 .lightbox-close:hover {
+    /* Turns the modal close 'X' glyph blue under user focus triggers */
     color: #0066cc;
 }
 
@@ -458,7 +510,8 @@ nav a.active {
    9. SUCCESS POPUP MODAL (Booking Confirmation Modal Card)
    ========================================================================== */
 .popup-modal-overlay {
-    display: none;             /* Hides the success pop-up overlay on page initialization */
+    /* Full-window background dimmer plate shielding app windows behind pop-ups */
+    display: none;             
     position: fixed;           
     top: 0;
     left: 0;
@@ -471,6 +524,7 @@ nav a.active {
 }
 
 .popup-modal-box {
+    /* Styles the message box container that displays form completion alerts */
     background-color: #0b0c10;
     border: 1px solid #2d3135;
     padding: 40px;
@@ -481,18 +535,21 @@ nav a.active {
 }
 
 .popup-modal-box h3 {
+    /* Formatting rule for headings inside booking status verification pop-ups */
     margin-top: 0;
     font-size: 1.8rem;
     color: #ffffff;
 }
 
 .popup-modal-box p {
+    /* Text layout parameter for messages inside status tracking components */
     color: #a1a1a6;
     line-height: 1.6;
     margin-bottom: 25px;
 }
 
 .popup-close-btn {
+    /* Designs the confirmation confirmation execution button */
     padding: 12px 30px;
     background-color: #0066cc;
     color: white;
@@ -505,6 +562,7 @@ nav a.active {
 }
 
 .popup-close-btn:hover {
+    /* Changes verification window close controls color upon hover interactions */
     background-color: #0052a3;
 }
 
@@ -512,15 +570,17 @@ nav a.active {
    10. GLOBAL PAGE NAVIGATION ACTION BUTTONS & FOOTERS
    ========================================================================== */
 .buttons {
+    /* Layout styling centering horizontal routing link rows between sections */
     text-align: center;   
     margin: 50px 20px;         
 }
 
 .buttons a {
+    /* Designs the standard pagination links that sit above the website footer */
     display: inline-block;   
     padding: 12px 28px;      
     margin: 0 10px;            
-    background-color: #0b0c10;   /* Keeps navigators distinct against background image */
+    background-color: #0b0c10;   
     color: white;            
     text-decoration: none;   
     border-radius: 25px; 
@@ -530,11 +590,13 @@ nav a.active {
 }
 
 .buttons a:hover {
+    /* Gives bottom navigation controls an active background fill highlight when hovered */
     background-color: #0066cc;  
     border-color: #0066cc;
 }
 
 footer {
+    /* Standardizes style treatments across layout closing bars globally */
     background-color: #0b0c10;
     color: #8e8e93;
     text-align: center;
@@ -547,28 +609,22 @@ footer {
    11. RESPONSIVE DESIGN VIEWPORT ADJUSTMENTS
    ========================================================================== */
 @media (max-width: 950px) {
+    /* Media queries that re-stack layout columns vertically on tablet and mobile screens */
     .showroom-item { flex-direction: column; }
     .slider-wrapper { min-height: 350px; }
     .models-grid { flex-direction: column; padding: 0 20px; }
     .slideshow { height: 300px; }
 }
 
-
 /* Make category links feel interactive */
 .category-card-link {
+    /* Sets up structural link behavior for homepage cards */
     display: block;
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .category-card-link:hover {
-    transform: translateY(-5px); /* Lifts the card slightly */
+    /* Micro-interaction that lifts home menu options when hovered by users */
+    transform: translateY(-5px); 
 }
-
-
-
-
-
-
-
-
