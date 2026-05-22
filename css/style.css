@@ -552,3 +552,23 @@ footer {
     .models-grid { flex-direction: column; padding: 0 20px; }
     .slideshow { height: 300px; }
 }
+
+
+/* Make category links feel interactive */
+.category-card-link {
+    display: block;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card-link:hover {
+    transform: translateY(-5px); /* Lifts the card slightly */
+}
+
+
+
+
+
+
+
+
