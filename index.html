@@ -8,7 +8,7 @@
 </head>
 <body>
 
-    <!-- RESTORED NAVIGATION HEADER -->
+    <!-- NAV HEADER (Inheriting global styles directly from style.css) -->
     <header class="main-header">
         <div class="logo-container">
             <img src="logo.png" alt="Dealership Logo" class="brand-logo">
@@ -21,161 +21,61 @@
         </nav>
     </header>
 
-    <!-- ATTENTION-GRABBING HERO BANNER -->
-    <section class="hero-attraction-banner">
-        <div class="hero-text-content">
-            <h1>ENGINEERED FOR <span class="accent-highlight">PERFECTION</span></h1>
-            <p>Explore our handpicked curation of elite high-performance vehicles. Click on any category below to discover your next driving obsession.</p>
-        </div>
+    <!-- CLEAN, LIGHTWEIGHT HERO TEXT (No custom CSS, uses global text alignment) -->
+    <section style="text-align: center; padding: 40px 20px;">
+        <h1 style="text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px;">Engineered For Perfection</h1>
+        <p style="color: #888; max-width: 600px; margin: 0 auto;">Explore our handpicked curation of elite high-performance vehicles. Click a category below to discover your next driving obsession.</p>
     </section>
 
-    <!-- AUTOMATIC BANNER SLIDESHOW CONTAINER -->
+    <!-- AUTOMATIC BANNER SLIDESHOW (Matches script.js exactly) -->
     <main class="slideshow">
         <div class="slideshow-viewport">
             <img class="slide active zoom-pointer" src="banner.jpg" alt="Featured Elite Vehicle Spotlight">
         </div>
     </main>
 
-    <!-- INTERACTIVE CATEGORY CARDS -->
-    <section class="category-showcase-section">
-        <h2 class="section-title">Explore Our Collections</h2>
+    <!-- CLICKABLE CATEGORIES (Using basic HTML anchors around your original elements) -->
+    <section class="categories-container" style="display: flex; justify-content: center; gap: 20px; padding: 40px 20px;">
         
-        <div class="categories-grid-container">
-            
-            <!-- 1. FIXED SEDAN LINK -->
-            <a href="sedan-details.html" class="interactive-card-wrapper">
-                <div class="category-preview-card">
-                    <img src="sedan-thumbnail.jpg" alt="Luxury Sedans">
-                    <div class="card-caption">
-                        <h3>Sedans</h3>
-                        <span class="explore-hint">View Inventory &rarr;</span>
-                    </div>
-                </div>
-            </a>
+        <!-- 1. SEDAN LINK -->
+        <a href="sedan-details.html" style="text-decoration: none; color: inherit; display: block;">
+            <div class="category-card">
+                <img src="sedan-thumbnail.jpg" alt="Luxury Sedans" style="max-width: 100%; height: auto; display: block;">
+                <h3 style="text-align: center; margin-top: 10px;">Sedans</h3>
+            </div>
+        </a>
 
-            <!-- 2. SUV DETAILS LINK -->
-            <a href="suv-details.html" class="interactive-card-wrapper">
-                <div class="category-preview-card">
-                    <img src="suv-thumbnail.jpg" alt="Sports Activity Vehicles">
-                    <div class="card-caption">
-                        <h3>SUVs</h3>
-                        <span class="explore-hint">View Inventory &rarr;</span>
-                    </div>
-                </div>
-            </a>
+        <!-- 2. SUV LINK -->
+        <a href="suv-details.html" style="text-decoration: none; color: inherit; display: block;">
+            <div class="category-card">
+                <img src="suv-thumbnail.jpg" alt="Sports Activity Vehicles" style="max-width: 100%; height: auto; display: block;">
+                <h3 style="text-align: center; margin-top: 10px;">SUVs</h3>
+            </div>
+        </a>
 
-            <!-- 3. COUPE DETAILS LINK -->
-            <a href="coupe-details.html" class="interactive-card-wrapper">
-                <div class="category-preview-card">
-                    <img src="coupe-thumbnail.jpg" alt="High-Performance Coupes">
-                    <div class="card-caption">
-                        <h3>Coupes</h3>
-                        <span class="explore-hint">View Inventory &rarr;</span>
-                    </div>
-                </div>
-            </a>
+        <!-- 3. COUPE LINK -->
+        <a href="coupe-details.html" style="text-decoration: none; color: inherit; display: block;">
+            <div class="category-card">
+                <img src="coupe-thumbnail.jpg" alt="High-Performance Coupes" style="max-width: 100%; height: auto; display: block;">
+                <h3 style="text-align: center; margin-top: 10px;">Coupes</h3>
+            </div>
+        </a>
 
-        </div>
     </section>
 
-    <!-- BOTTOM FOOTER ROUTING UTILITIES -->
-    <footer class="app-utility-footer">
-        <div class="footer-routing-controls">
-            <a href="about.html" class="flow-btn prev-btn">&larr; Previous (About Us)</a>
-            <a href="models.html" class="flow-btn next-btn">Next (Models) &rarr;</a>
+    <!-- GLOBAL FOOTER (Inheriting global styles directly from style.css) -->
+    <footer class="main-footer">
+        <div class="footer-routing">
+            <a href="about.html" class="flow-btn">&larr; Previous (About Us)</a>
+            <a href="models.html" class="flow-btn">Next (Models) &rarr;</a>
         </div>
-        <div class="footer-legal-matrix">
+        <div class="footer-legal">
             <p>&copy; 2026 Elite Motors. All Rights Reserved.</p>
             <p>Inquiries: 267 4927654 | Email: executive@elitemotors-sales.com</p>
         </div>
     </footer>
 
-    <!-- CSS ISOLATION LAYER FOR THE NEW ELEMENTS ONLY -->
-    <style>
-        /* This ruleset targets only the new hero banner elements, leaving your header styles completely alone */
-        .hero-attraction-banner {
-            background-color: #0b0b0b;
-            padding: 55px 20px;
-            text-align: center;
-            border-bottom: 2px solid #1a1a1a;
-            margin-top: 10px;
-        }
-        .hero-text-content h1 {
-            font-size: 2.6rem;
-            font-weight: 900;
-            letter-spacing: 3px;
-            color: #ffffff;
-            margin: 0 0 12px 0;
-        }
-        .hero-text-content .accent-highlight {
-            color: #ff0000;
-        }
-        .hero-text-content p {
-            color: #8c8c8c;
-            font-size: 1.15rem;
-            max-width: 700px;
-            margin: 0 auto;
-            line-height: 1.6;
-        }
-        .section-title {
-            text-align: center;
-            color: #ffffff;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin: 40px 0 20px 0;
-            font-size: 1.6rem;
-        }
-        .categories-grid-container {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            max-width: 1200px;
-            margin: 0 auto 50px auto;
-            padding: 0 20px;
-        }
-        .interactive-card-wrapper {
-            text-decoration: none;
-            color: inherit;
-            flex: 1;
-            max-width: 350px;
-        }
-        .category-preview-card {
-            background-color: #121212;
-            border: 1px solid #222;
-            border-radius: 4px;
-            overflow: hidden;
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-        .category-preview-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            display: block;
-        }
-        .card-caption {
-            padding: 18px;
-            text-align: center;
-            background: #0f0f0f;
-        }
-        .card-caption h3 {
-            margin: 0 0 6px 0;
-            color: #ffffff;
-            font-size: 1.3rem;
-            text-transform: uppercase;
-        }
-        .explore-hint {
-            color: #ff0000;
-            font-size: 0.9rem;
-            font-weight: bold;
-        }
-        .interactive-card-wrapper:hover .category-preview-card {
-            transform: translateY(-8px);
-            border-color: #ff0000;
-            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.15);
-        }
-    </style>
-
-    <!-- LINK EXTERNAL SCRIPT FILE FOR SLIDESHOW/LIGHTBOX -->
+    <!-- EXTERNAL SCRIPT LOOP -->
     <script src="script.js"></script>
 </body>
 </html>
