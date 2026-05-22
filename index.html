@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elite Motors - Welcome</title>
+    <title>Elite Motors - Home</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- MAIN APP NAVIGATION HEADER -->
+    <!-- MAIN NAV HEADER (Restored Navigation and Links) -->
     <header class="main-header">
         <div class="logo-container">
-            <img src="assets/bmw-logo.png" alt="BMW Logo" class="brand-logo">
+            <!-- Uses your local directory image file path -->
+            <img src="logo.png" alt="Dealership Logo" class="brand-logo">
         </div>
         <nav class="nav-links">
             <a href="index.html" class="nav-item active">Home</a>
@@ -21,7 +22,7 @@
         </nav>
     </header>
 
-    <!-- CUSTOMER ATTRACTION HERO HERO TAGLINE SECTION -->
+    <!-- CUSTOMER ATTRACTION TAGLINE SECTION -->
     <section class="hero-attraction-banner">
         <div class="hero-text-content">
             <h1>ENGINEERED FOR <span class="accent-highlight">PERFECTION</span></h1>
@@ -29,23 +30,24 @@
         </div>
     </section>
 
-    <!-- AUTOMATIC MEDIA SLIDESHOW FRAMEWORK -->
-    <main class="slideshow-wrapper">
+    <!-- AUTOMATIC BANNER SLIDESHOW OVERLAY (Hooks up to script.js) -->
+    <main class="slideshow">
         <div class="slideshow-viewport">
-            <img id="rotator-slide" src="assets/hero-home.jpg" alt="Featured Elite BMW Spotlight" class="active-slide">
+            <!-- Restored original banner image as base slide -->
+            <img class="slide active zoom-pointer" src="banner.jpg" alt="Featured Elite Vehicle Spotlight">
         </div>
     </main>
 
-    <!-- CLICKABLE CATEGORY SELECTOR CARDS -->
+    <!-- CLICKABLE CATEGORY SELECTOR CARDS (Restored Original Images) -->
     <section class="category-showcase-section">
         <h2 class="section-title">Explore Our Collections</h2>
         
         <div class="categories-grid-container">
             
-            <!-- 1. SEDAN DETAILS ROUTE LINK -->
+            <!-- 1. SEDAN DETAILS LINK -->
             <a href="sedan-details.html" class="interactive-card-wrapper">
                 <div class="category-preview-card">
-                    <img src="assets/sedan-thumb.jpg" alt="BMW Luxury Sedans">
+                    <img src="sedan-thumbnail.jpg" alt="Luxury Sedans">
                     <div class="card-caption">
                         <h3>Sedans</h3>
                         <span class="explore-hint">View Inventory &rarr;</span>
@@ -53,10 +55,10 @@
                 </div>
             </a>
 
-            <!-- 2. SUV DETAILS ROUTE LINK -->
+            <!-- 2. SUV DETAILS LINK -->
             <a href="suv-details.html" class="interactive-card-wrapper">
                 <div class="category-preview-card">
-                    <img src="assets/suv-thumb.jpg" alt="BMW Sports Activity Vehicles">
+                    <img src="suv-thumbnail.jpg" alt="Sports Activity Vehicles">
                     <div class="card-caption">
                         <h3>SUVs</h3>
                         <span class="explore-hint">View Inventory &rarr;</span>
@@ -64,10 +66,10 @@
                 </div>
             </a>
 
-            <!-- 3. COUPE DETAILS ROUTE LINK -->
+            <!-- 3. COUPE DETAILS LINK -->
             <a href="coupe-details.html" class="interactive-card-wrapper">
                 <div class="category-preview-card">
-                    <img src="assets/coupe-thumb.jpg" alt="BMW High-Performance Coupes">
+                    <img src="coupe-thumbnail.jpg" alt="High-Performance Coupes">
                     <div class="card-caption">
                         <h3>Coupes</h3>
                         <span class="explore-hint">View Inventory &rarr;</span>
@@ -78,20 +80,19 @@
         </div>
     </section>
 
-    <!-- NAVIGATION WORKFLOW FOOTER UTILITIES -->
+    <!-- NAVIGATION UTILITY FOOTER -->
     <footer class="app-utility-footer">
         <div class="footer-routing-controls">
             <a href="about.html" class="flow-btn prev-btn">&larr; Previous (About Us)</a>
             <a href="models.html" class="flow-btn next-btn">Next (Models) &rarr;</a>
         </div>
         <div class="footer-legal-matrix">
-            <p>&copy; 2026 Elite Motors BMW Website. All Rights Reserved.</p>
+            <p>&copy; 2026 Elite Motors. All Rights Reserved.</p>
             <p>Inquiries: 267 4927654 | Email: executive@elitemotors-sales.com</p>
-            <p>Corporate Tax ID No: TX-984-2041-88</p>
         </div>
     </footer>
 
-    <!-- INTERACTION STYLING TRICKS FOR BRAND HERO DISPLAY (Drop into style.css if needed, or left inline here) -->
+    <!-- INTERACTION STYLING FOR NEW LAYOUT SECTIONS -->
     <style>
         .hero-attraction-banner {
             background-color: #0b0b0b;
@@ -167,7 +168,7 @@
             font-size: 0.9rem;
             font-weight: bold;
         }
-        /* Hover micro-interactions */
+        /* Card Hover Effects */
         .interactive-card-wrapper:hover .category-preview-card {
             transform: translateY(-8px);
             border-color: #ff0000;
@@ -175,25 +176,7 @@
         }
     </style>
 
-    <!-- AUTOMATIC ROTATION SCRIPTS FROM SOURCE -->
-    <script>
-        const imagePaths = [
-            "assets/hero-home.jpg",
-            "assets/m5-slide.jpg",
-            "assets/x5-slide.jpg",
-            "assets/m8-slide.jpg"
-        ];
-        let currentIdx = 0;
-        const rotatorNode = document.getElementById("rotator-slide");
-
-        function cycleHomeMedia() {
-            currentIdx = (currentIdx + 1) % imagePaths.length;
-            if(rotatorNode) {
-                rotatorNode.src = imagePaths[currentIdx];
-            }
-        }
-        // Transitions slide resource addresses every 3000ms
-        setInterval(cycleHomeMedia, 3000);
-    </script>
+    <!-- LINK EXTERNAL SCRIPT FILE FOR SLIDESHOW/LIGHTBOX -->
+    <script src="script.js"></script>
 </body>
 </html>
