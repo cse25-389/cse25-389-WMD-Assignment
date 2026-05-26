@@ -9,7 +9,7 @@ body {
 }
 
 .content {
-    /* Centers page text and constrains maximum website layout width */
+    
     max-width: 1250px; 
     margin: 40px auto;
     padding: 0 20px;
@@ -294,7 +294,7 @@ nav a.active {
 }
 
 .specs-table td:first-child {
-    /* Applies dim grey coloration specifically to standard labels like MILEAGE or ENGINE */
+   
     color: #8e8e93;
     font-weight: 600;
     width: 35%;
@@ -308,7 +308,7 @@ nav a.active {
 }
 
 .slider-wrapper {
-    /* Initializes box layouts controlling dimensions for product galleries */
+    
     width: 100%;
     height: 100%;
     min-height: 480px;        
@@ -317,7 +317,7 @@ nav a.active {
 }
 
 .slider-img {
-    /* Completely conceals inactive item slides out of layout viewports by default */
+   
     display: none;
     width: 100%;
     height: 100%;
@@ -348,7 +348,7 @@ nav a.active {
 }
 
 .slider-btn:hover {
-    /* Colors standard selection navigation arrows blue on user hover triggers */
+    
     background: #0066cc;
     border-color: #0066cc;
 }
@@ -356,9 +356,7 @@ nav a.active {
 .prev-btn { left: 15px; } /* Pins the back button to the left side */
 .next-btn { right: 15px; } /* Pins the forward button to the right side */
 
-/* ==========================================================================
-   7. BOOKING SYSTEM & INQUIRY FORM LAYOUT
-   ========================================================================== */
+/*7. BOOKING SYSTEM & INQUIRY FORM LAYOUT */
 .booking-card {
     /* Styles the background pane holding booking input forms */
     max-width: 580px;          
@@ -372,7 +370,7 @@ nav a.active {
 }
 
 .booking-form .form-group {
-    /* Adds bottom margins between data entry rows inside user forms */
+    
     margin-bottom: 25px;
 }
 
@@ -387,7 +385,7 @@ nav a.active {
 
 .booking-form input, 
 .booking-form select {
-    /* Designs modern text input blanks and dropdown windows with uniform widths */
+    
     width: 100%;
     padding: 14px;
     background-color: #1a1d20;
@@ -407,7 +405,7 @@ nav a.active {
 }
 
 .submit-btn {
-    /* Formats primary action execution panels sending user form inquiries */
+    
     width: 100%;
     padding: 16px;
     background-color: #0066cc;
@@ -421,12 +419,12 @@ nav a.active {
 }
 
 .submit-btn:hover {
-    /* Tints action execution buttons a darker blue when users hover over them */
+    
     background-color: #0052a3;
 }
 
 .floating-booking-widget {
-    /* Pins a sticky customer interaction link to the bottom right of the browser window */
+    
     position: fixed;
     bottom: 30px;
     right: 30px;
@@ -434,7 +432,7 @@ nav a.active {
 }
 
 .floating-booking-widget a {
-    /* Formats the sticky bottom navigation anchor into a clean rounded button */
+   
     display: block;
     background-color: #0066cc;
     color: white;
@@ -447,7 +445,7 @@ nav a.active {
 }
 
 .floating-booking-widget a:hover {
-    /* Slightly enlarges and brightens the floating action widget button on hover */
+    
     background-color: #0052a3;
     transform: scale(1.05);
 }
