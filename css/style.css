@@ -1,6 +1,4 @@
-/* ==========================================================================
-   1. GLOBAL PAGES & NAVIGATION STYLES
-   ========================================================================== */
+/* 1. GLOBAL PAGES & NAVIGATION STYLES*/
 body {
     /* Sets the universal dark background image and font styling across the entire site */
     background: linear-gradient(rgba(26, 29, 32, 0.88), rgba(26, 29, 32, 0.88)), 
